@@ -27,6 +27,7 @@ const side = photo && has(photo);
   .wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .wide li:nth-last-child(2) { border-bottom: 1px solid #D5C9B1; }
   .key { background: var(--ink); color: var(--cream); border-radius: var(--radius-card); padding: 40px 36px; display: grid; gap: 20px; border: 4px solid var(--gold-bright); }
+  .keyline em { font-weight: 400; }
   .villain { display: grid; gap: 6px; font-size: 1.125rem; }
   .small { font-size: 0.95rem; }
   @media (max-width: 899px) { .split, .even { grid-template-columns: minmax(0, 1fr); gap: 32px; } .key { padding: 28px 24px; } }
