@@ -1,0 +1,22 @@
+---
+import FounderPhoto from './FounderPhoto.astro';
+import { CTA, FOUNDER_BIO, SIGNATURE } from '../data/site';
+---
+<section class="section" aria-labelledby="guide">
+  <div class="wrap duo">
+    <FounderPhoto sizes="(max-width: 759px) 92vw, 440px" />
+    <div class="copy">
+      <p class="eyebrow">Meet your guide</p>
+      <h2 id="guide">Rehana Mohamed</h2>
+      <p class="lead">{FOUNDER_BIO}</p>
+      <p class="sig">{SIGNATURE}</p>
+      <div class="btns"><a class="btn btn-primary" href="/partner">{CTA}</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .duo { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .copy { display: grid; gap: 18px; }
+  @media (max-width: 959px) { .duo { gap: 36px; } }
+  @media (max-width: 759px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+</style>

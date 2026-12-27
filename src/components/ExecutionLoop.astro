@@ -1,0 +1,11 @@
+---
+import Flow from './Flow.astro';
+import { LOOP } from '../data/site';
+---
+<div class="loop on-purple"><p class="name">Execution Loop</p><Flow items={LOOP} label="Execution Loop stages" /></div>
+<style>
+  .loop { background: var(--purple); color: var(--cream); border-radius: var(--radius-card); padding: 24px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-top: 20px; }
+  .name { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; }
+  .loop :global(.flow) { font-size: 1.3rem; }
+  @media (max-width: 759px) { .loop { padding: 22px 20px; } .loop :global(.flow) { font-size: 1.12rem; } }
+</style>

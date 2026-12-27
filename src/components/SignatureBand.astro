@@ -1,0 +1,11 @@
+---
+import { SIGNATURE, WARM_LINE } from '../data/site';
+---
+<section class="band on-purple" aria-labelledby="band-title">
+  <div class="wrap"><h2 id="band-title">{WARM_LINE}</h2><p class="line">{SIGNATURE}</p></div>
+</section>
+<style>
+  .band { background: var(--purple); color: var(--cream); text-align: center; padding-block: 60px; }
+  .wrap { display: grid; gap: 16px; justify-items: center; }
+  .line { max-width: 44rem; }
+</style>

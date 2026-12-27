@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import { BOOKING_URL, PATHWAY_1, PATHWAY_2 } from '../../data/site';
+---
+<Base path="/partner/thank-you" title="Thank You | Satin Gloves" description="Your partnership inquiry has been sent to Satin Gloves." noindex>
+  <section class="section" aria-labelledby="title">
+    <div class="wrap thanks">
+      <h1 id="title">Thank you.</h1>
+      <p class="lead">Your partnership inquiry has been sent. Satin Gloves will review what you shared and follow up by email.</p>
+      {BOOKING_URL ? (
+        <div class="call">
+          <h2>Want to talk it through? Book a partnership fit call.</h2>
+          <div id="calendar" data-url={BOOKING_URL}><a class="btn btn-secondary" href={BOOKING_URL}>Book a partnership fit call</a></div>
+        </div>
+      ) : (
+        <div class="btns"><a class="btn btn-secondary" href={PATHWAY_1.href}>See Pathway 1</a><a class="btn btn-secondary" href={PATHWAY_2.href}>See Pathway 2</a></div>
+      )}
+    </div>
+  </section>
+</Base>
+<script>
+  import { track } from '../../scripts/track';
+  type Inquiry = { name: string; email: string; organization: string; role: string; pathway: string };
+  let inquiry: Inquiry | null = null;
+  try {
+    inquiry = JSON.parse(sessionStorage.getItem('sg_inquiry') ?? 'null');
+    sessionStorage.removeItem('sg_inquiry');
+  } catch { /* storage unavailable */ }
+  // Fires only when the visitor arrives from a submitted form, and only once.
+  if (inquiry) track('partnership_inquiry_submitted', { pathway: inquiry.pathway });
+
+  const box = document.getElementById('calendar');
+  if (box?.dataset.url && new URL(box.dataset.url).hostname.endsWith('calendly.com')) {
+    const url = box.dataset.url;
+    const s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.onload = () => {
+      box.replaceChildren();
+      box.classList.add('live');
+      window.Calendly?.initInlineWidget({
+        url, parentElement: box,
+        // a1 and a2 fill the first two questions on the booking page: institution, then role.
+        prefill: inquiry ? { name: inquiry.name, email: inquiry.email, customAnswers: { a1: inquiry.organization, a2: inquiry.role } } : {},
+        utm: inquiry ? { utmSource: 'satingloves.org', utmContent: inquiry.pathway } : {},
+      });
+    };
+    document.head.append(s);
+    addEventListener('message', (e) => {
+      if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') track('fit_call_booked');
+    });
+  }
+</script>
+<style>
+  .thanks { display: grid; gap: 22px; }
+  .call { display: grid; gap: 22px; margin-top: 24px; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  #calendar.live { height: 760px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+</style>

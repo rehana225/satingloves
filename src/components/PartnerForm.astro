@@ -1,0 +1,111 @@
+---
+import { PATHWAY_1, PATHWAY_2 } from '../data/site';
+const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming,Other'.split(',');
+const pathways = [
+  [PATHWAY_1.id, 'Pathway 1: AI and Workforce Readiness'],
+  [PATHWAY_2.id, 'Pathway 2: Entrepreneurship and Financial Literacy'],
+  ['both', 'Both pathways'],
+  ['not-sure', 'Not sure yet'],
+];
+const timing = ['This semester', 'Next semester', 'Next school year', 'Exploring'];
+const funding = ['District funds', 'Grant', 'Perkins or CTE funds', 'Sponsorship', 'Not sure yet'];
+---
+<form class="card" name="partnership-inquiry" method="POST" action="/partner/thank-you"
+  data-netlify="true" data-netlify-honeypot="bot-field" data-netlify-recaptcha="true" aria-label="Partnership interest form">
+  <input type="hidden" name="form-name" value="partnership-inquiry" />
+  <input type="hidden" name="subject" value="Satin Gloves partnership inquiry" />
+  <p class="trap" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+  <p class="chosen" id="chosen" role="status" hidden></p>
+  <p class="req">Fields marked * are required.</p>
+
+  <div class="row">
+    <label>First name *<input name="first_name" autocomplete="given-name" required maxlength="80" /></label>
+    <label>Last name *<input name="last_name" autocomplete="family-name" required maxlength="80" /></label>
+  </div>
+  <label>Work email *<input type="email" name="email" autocomplete="email" required maxlength="160" /></label>
+  <label>School, district, or organization *<input name="organization" autocomplete="organization" required maxlength="160" /></label>
+  <div class="row">
+    <label>Role or title *<input name="role_or_title" autocomplete="organization-title" required maxlength="120" /></label>
+    <label>State *<select name="state" required><option value="">Select</option>{states.map((s) => <option>{s}</option>)}</select></label>
+  </div>
+  <fieldset>
+    <legend>Pathway interest *</legend>
+    {pathways.map(([id, text]) => <label class="pick"><input type="radio" name="pathway_interest" value={text} data-id={id} required /><span>{text}</span></label>)}
+  </fieldset>
+  <div class="row">
+    <label>Student grades or ages served<input name="student_grades_or_ages" maxlength="120" /></label>
+    <label>Approximate number of students<input name="number_of_students" inputmode="numeric" maxlength="40" /></label>
+  </div>
+  <div class="row">
+    <label>Desired timing<select name="desired_timing"><option value="">Select</option>{timing.map((s) => <option>{s}</option>)}</select></label>
+    <label>Funding source, if known<select name="funding_source"><option value="">Select</option>{funding.map((s) => <option>{s}</option>)}</select></label>
+  </div>
+  <label>What outcome matters most for your students?<textarea name="outcome_that_matters_most" rows="3" maxlength="600"></textarea></label>
+  <label>How did you hear about Satin Gloves? (optional)<input name="how_they_heard_about_us" maxlength="160" /></label>
+  <label class="pick consent"><input type="checkbox" name="ok_to_follow_up_by_email" value="Yes" required /><span>I agree that Satin Gloves may email me to follow up on this inquiry. *</span></label>
+  <p class="privacy"><a href="/privacy">Privacy Policy</a></p>
+  <input type="hidden" name="visit_details" />
+  <div data-netlify-recaptcha="true"></div>
+  <button class="btn btn-primary" type="submit">{'Start a Partnership Conversation'}</button>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[name="partnership-inquiry"]')!;
+  const wanted = new URLSearchParams(location.search).get('pathway');
+  const match = [...form.querySelectorAll<HTMLInputElement>('input[name="pathway_interest"]')].find((r) => r.dataset.id === wanted);
+  if (match) {
+    match.checked = true;
+    const note = document.getElementById('chosen')!;
+    note.textContent = `You selected ${match.value}. You can change this below.`;
+    note.hidden = false;
+  }
+
+  // Shapes what Netlify emails and stores: a subject that says who wrote, no blank answers,
+  // and all tracking on one labeled line at the end.
+  form.addEventListener('formdata', ({ formData: d }) => {
+    const get = (k: string) => String(d.get(k) ?? '').trim();
+    const focus = get('pathway_interest').split(':')[0];
+    d.set('subject', `New partnership inquiry: ${get('organization')}, ${get('state')} (${focus})`);
+    let source: Record<string, string> = {};
+    try { source = JSON.parse(sessionStorage.getItem('sg_source') ?? '{}'); } catch { /* storage unavailable */ }
+    const visit = [
+      ['utm_source', source.utm_source], ['utm_medium', source.utm_medium], ['utm_campaign', source.utm_campaign],
+      ['landing_page', source.landing_page], ['pathway_link', match?.dataset.id],
+    ].filter(([, v]) => v).map(([k, v]) => `${k}=${v}`).join(' | ');
+    d.set('visit_details', visit);
+    for (const [k, v] of [...d.entries()]) if (typeof v === 'string' && !v.trim() && k !== 'bot-field') d.delete(k);
+  });
+
+  // The thank-you page uses this once: to count the inquiry and to prefill the calendar.
+  form.addEventListener('submit', () => {
+    const d = new FormData(form);
+    const get = (k: string) => String(d.get(k) ?? '');
+    try {
+      sessionStorage.setItem('sg_inquiry', JSON.stringify({
+        name: `${get('first_name')} ${get('last_name')}`.trim(), email: get('email'),
+        organization: get('organization'), role: get('role_or_title'), pathway: get('pathway_interest'),
+      }));
+    } catch { /* storage unavailable */ }
+  });
+</script>
+<style>
+  form { display: grid; gap: 20px; padding: 32px; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-items: end; }
+  label:not(.pick) { display: grid; gap: 7px; font-weight: 600; font-size: 1rem; line-height: 1.4; }
+  input:not([type='radio'], [type='checkbox'], [type='hidden']), select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid #8C8294; border-radius: 12px; background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--sans); }
+  textarea { resize: vertical; }
+  :is(input, select, textarea):focus-visible { outline: 3px solid var(--purple); outline-offset: 1px; border-radius: 12px; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+  legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .pick { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; line-height: 1.4; }
+  .pick:has(:checked) { border-color: var(--purple); background: #F1EBF6; }
+  .pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--purple); }
+  .consent { align-items: start; }
+  .chosen { padding: 14px 16px; border-left: 5px solid var(--gold-bright); border-radius: 8px; background: var(--cream); font-weight: 600; }
+  .req, .privacy { color: var(--muted); font-size: 0.95rem; }
+  .privacy a { display: inline-flex; min-height: 44px; align-items: center; }
+  .privacy { margin-block: -14px; }
+  .trap { position: absolute; left: -9999px; }
+  .btn { justify-self: start; }
+  @media (max-width: 599px) { form { padding: 22px 18px; } .row { grid-template-columns: minmax(0, 1fr); } .btn { width: 100%; } }
+</style>

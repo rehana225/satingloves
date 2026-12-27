@@ -1,0 +1,16 @@
+---
+import type { Faq } from '../data/site';
+interface Props { items: Faq[] }
+const { items } = Astro.props;
+---
+<section class="section" aria-labelledby="faq">
+  <div class="wrap">
+    <div class="head"><h2 id="faq">Questions school and workforce leaders ask</h2></div>
+    <div class="qa">{items.map(({ q, a }) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
+  </div>
+</section>
+<style>
+  .qa > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 10px 56px; padding-block: 24px; border-top: 1px solid #D5C9B1; }
+  .qa > div:last-child { border-bottom: 1px solid #D5C9B1; }
+  @media (max-width: 759px) { .qa > div { grid-template-columns: minmax(0, 1fr); padding-block: 20px; } }
+</style>

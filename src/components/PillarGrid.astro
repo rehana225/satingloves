@@ -1,0 +1,20 @@
+---
+const pillars = [
+  ['Entrepreneurship education', 'See opportunity, shape an idea, understand a customer, price an offer, test it, learn from feedback.'],
+  ['Financial literacy and capability', 'Paychecks, taxes, benefits, spending, saving, and decisions that come with earning and managing income.'],
+  ['Career and workforce readiness', 'Judgment, confidence, communication, and follow-through to enter work and participate in the economy.'],
+  ['Youth leadership through applied learning', 'Make decisions, solve problems, and take responsibility for an outcome.'],
+];
+---
+<section class="section" aria-labelledby="pillars">
+  <div class="wrap">
+    <div class="head"><h2 id="pillars">Built on capability, not shortcuts.</h2></div>
+    <div class="grid two">{pillars.map(([t, b]) => <div class="card"><h3>{t}</h3><p>{b}</p></div>)}</div>
+    <p class="note">AI runs across each pillar as a supervised tool. The student still decides, validates, and brings back proof.</p>
+  </div>
+</section>
+<style>
+  .card { display: grid; gap: 10px; align-content: start; }
+  h3 { font-size: 1.5rem; color: var(--purple); }
+  .note { margin-top: 24px; padding: 18px 22px; border-left: 4px solid var(--gold-bright); font-weight: 600; max-width: 50rem; }
+</style>

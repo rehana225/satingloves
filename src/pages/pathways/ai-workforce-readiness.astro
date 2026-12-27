@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import PathwayHero from '../../components/PathwayHero.astro';
+import PainSection from '../../components/PainSection.astro';
+import PlanSteps from '../../components/PlanSteps.astro';
+import Outcomes from '../../components/Outcomes.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import CrossLink from '../../components/CrossLink.astro';
+import { PATHWAY_1, PATHWAY_2 } from '../../data/site';
+
+const cols = ['Execution Loop stage', 'Permitted AI use', 'Student decision', 'Proof artifact'];
+const rows = [
+  ['Learn', 'AI researches and explains options.', 'Student chooses what to investigate.', 'Research notes with sources and questions'],
+  ['Practice', 'AI brainstorms and drafts.', 'Student selects and revises.', 'Draft with student decisions marked'],
+  ['Apply', 'AI organizes and compares.', 'Student validates with a real person or customer.', 'Validation notes and feedback'],
+  ['Feedback', 'AI summarizes patterns.', 'Student interprets what the feedback means.', 'Reflection and next decision'],
+  ['Try Again', 'AI helps plan the next attempt.', 'Student owns the revised offer or action.', 'Improved version and evidence of change'],
+];
+const guardrails = ['Supervised use', 'Educator controls', 'Student data and privacy', 'School AI policy alignment', 'Assessment of AI-assisted work', 'Showing thinking, not just output'];
+// Answers are drawn only from copy already on this page.
+const faqs = [
+  { q: 'How is AI supervised in Pathway 1?', a: 'Each stage of the Execution Loop names the permitted AI use, the decision the student makes, and the proof the student brings back. Supervised use, educator controls, and school AI policy alignment are design principles of the pathway.' },
+  { q: 'What proof do students produce?', a: 'Research notes with sources and questions, drafts with student decisions marked, validation notes and feedback, a reflection with the next decision, and an improved version with evidence of change.' },
+];
+---
+<Base path={PATHWAY_1.href} title="AI and Workforce Readiness | Satin Gloves" crumb={PATHWAY_1.title} service={PATHWAY_1} faqs={faqs}
+  description="Help students use AI to open doors, not take shortcuts, with supervised AI, judgment, real-world validation, and reportable proof for schools and workforce partners.">
+  <PathwayHero pathway={PATHWAY_1} other={PATHWAY_2}
+    sub="AI is already in students’ hands, but it is underutilized and not fully understood in many high schools. Satin Gloves teaches students to understand and maximize AI with guardrails, so it opens doors instead of becoming something they get punished for using." />
+  <PainSection title="The Shortcut Trap" keyLine
+    points={['Quick fixes', 'Policing and punishment', 'Answers without judgment', 'Preparation to enter work without capability to participate in the economy']} />
+
+  <section class="section" aria-labelledby="learn">
+    <div class="wrap">
+      <div class="head"><h2 id="learn">What students learn and do</h2><p>{PATHWAY_1.body}</p></div>
+      <table class="card" role="table" aria-labelledby="learn">
+        <thead role="rowgroup"><tr role="row">{cols.map((c) => <th scope="col" role="columnheader">{c}</th>)}</tr></thead>
+        <tbody role="rowgroup">
+          {rows.map((r) => <tr role="row">{r.map((c, i) => i === 0
+            ? <th scope="row" role="rowheader">{c}</th>
+            : <td role="cell"><span class="tag" aria-hidden="true">{cols[i]}</span>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guardrails">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Design principles</p><h2 id="guardrails">Guardrails schools can stand behind.</h2></div>
+      <ul class="grid three rails">{guardrails.map((g) => <li class="card">{g}</li>)}</ul>
+    </div>
+  </section>
+
+  <PlanSteps loop={false} ladder />
+  <Outcomes items={['Decisions defended', 'Ideas validated', 'Offers presented', 'Execution attempts', 'Evidence portfolios']} />
+  <FaqSection items={faqs} />
+  <CallToAction title="Teach the tool. Build the judgment." href={PATHWAY_1.partnerHref} tone="gold" />
+  <CrossLink pathway={PATHWAY_2} />
+</Base>
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; padding: 0; overflow: hidden; text-align: left; }
+  thead th { background: var(--purple); color: var(--cream); padding: 16px 22px; font-size: 0.95rem; font-weight: 700; }
+  tbody th, td { padding: 20px 22px; vertical-align: top; border-top: 1px solid var(--border); }
+  tbody th { font: 600 1.35rem/1.25 var(--serif); color: var(--purple); white-space: nowrap; }
+  td:last-child { font-weight: 600; }
+  .tag { display: none; }
+  .rails li { font: 600 1.25rem/1.3 var(--serif); border-left: 5px solid var(--gold-bright); }
+  @media (max-width: 899px) {
+    table.card { display: grid; gap: 16px; background: none; border: 0; box-shadow: none; overflow: visible; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody { display: grid; gap: 16px; }
+    tbody tr { display: grid; gap: 14px; background: var(--card); border: 2px solid var(--gold-bright); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px; }
+    tbody th, td { display: block; padding: 0; border: 0; }
+    .tag { display: block; font-size: 0.85rem; font-weight: 700; color: var(--gold-text); }
+  }
+</style>

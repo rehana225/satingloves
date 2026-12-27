@@ -1,0 +1,16 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<section class="section" aria-labelledby="outcomes">
+  <div class="wrap box">
+    <h2 id="outcomes">Proof you can report.</h2>
+    <ul class="ticks">{items.map((i) => <li>{i}</li>)}</ul>
+  </div>
+</section>
+<style>
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px 56px; align-items: start; }
+  .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; font-size: 1.125rem; font-weight: 600; }
+  @media (max-width: 899px) { .box { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599px) { .ticks { grid-template-columns: minmax(0, 1fr); } }
+</style>

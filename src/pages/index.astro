@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SignatureBand from '../components/SignatureBand.astro';
+import PathwayCard from '../components/PathwayCard.astro';
+import PainSection from '../components/PainSection.astro';
+import PillarGrid from '../components/PillarGrid.astro';
+import PlanSteps from '../components/PlanSteps.astro';
+import Outcomes from '../components/Outcomes.astro';
+import Guide from '../components/Guide.astro';
+import FaqSection from '../components/FaqSection.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { AUDIENCE_EYEBROW, DEFINITION, PATHWAY_1, PATHWAY_2 } from '../data/site';
+
+const faqs = [
+  { q: 'What is Satin Gloves?', a: DEFINITION },
+  { q: 'Who is Satin Gloves for?', a: 'Schools, districts, CTE programs, youth workforce organizations, workforce boards, intermediaries, and employer or economic mobility partners serving students ages 14 to 18.' },
+  { q: 'What are the two Satin Gloves pathways?', a: 'Pathway 1 is AI and Workforce Readiness. Pathway 2 is Entrepreneurship and Financial Literacy. Both serve schools and workforce partners.' },
+  { q: 'How does Satin Gloves teach students to use AI?', a: 'AI helps students brainstorm, research, draft, organize, and compare options. The student decides, validates with real people, and presents evidence.' },
+];
+---
+<Base
+  path="/"
+  title="Satin Gloves | AI, Entrepreneurship, and Financial Literacy for Students"
+  description="Satin Gloves partners with schools and workforce organizations to help students use AI with judgment, create value through entrepreneurship, and understand money through financial literacy."
+  faqs={faqs}
+>
+  <Hero />
+  <SignatureBand />
+  <section class="section" id="pathways" aria-labelledby="focus">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">{AUDIENCE_EYEBROW}</p>
+        <h2 id="focus">Choose your focus.</h2>
+        <p>Both pathways serve schools and workforce partners. The focus is named first, so there is no guessing.</p>
+      </div>
+      <div class="grid two"><PathwayCard pathway={PATHWAY_1} /><PathwayCard pathway={PATHWAY_2} /></div>
+    </div>
+  </section>
+  <PainSection
+    eyebrow="The problem"
+    title="AI is already in students’ hands. Guidance has not caught up."
+    points={[
+      'AI is underutilized and not fully understood in many high schools.',
+      'Students reach for quick fixes and quick answers.',
+      'Schools are left policing or punishing a tool students will meet in work and business.',
+      'Students can generate an answer without learning to judge whether it is right.',
+    ]}
+    keyLine
+    clarifier="The villain is unguided use. Not AI. Not students. Not teachers."
+  />
+  <PillarGrid />
+  <PlanSteps />
+  <Outcomes items={['Ideas validated', 'Offers created and presented', 'Execution attempts completed', 'Pricing decisions explained', 'Paycheck and money decisions understood', 'Evidence presented with reflection']} />
+  <Guide />
+  <FaqSection items={faqs} />
+  <CallToAction title="Invest in young minds today. Multiply their opportunities tomorrow." body="Partner with Satin Gloves to bring practical, confidence-building economic experiences to the students you serve." />
+</Base>

@@ -1,0 +1,22 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Booking link approved by Rehana on Dec 27, 2026. Remove this line to hide the calendar.
+  PUBLIC_BOOKING_URL = "https://calendly.com/rehana-niacinconsulting/institutional-discovery"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# No redirects: add them only for old URLs that have been verified.

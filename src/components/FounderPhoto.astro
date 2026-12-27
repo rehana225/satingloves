@@ -1,0 +1,16 @@
+---
+import { FOUNDER_ALT, images } from '../data/site';
+interface Props { sizes: string; eager?: boolean }
+const { sizes, eager } = Astro.props;
+const f = images.founder;
+---
+{f && (
+  <picture>
+    <source type="image/avif" srcset={f.avif} sizes={sizes} />
+    <source type="image/webp" srcset={f.webp} sizes={sizes} />
+    <img src={f.src} width={f.width} height={f.height} alt={FOUNDER_ALT} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+)}
+<style>
+  img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+</style>
