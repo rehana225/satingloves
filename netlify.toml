@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Booking link approved by Rehana on Dec 27, 2026. Remove this line to hide the calendar.
+  PUBLIC_BOOKING_URL = "https://calendly.com/rehana-niacinconsulting/institutional-discovery"
 
 [[headers]]
   for = "/*"
