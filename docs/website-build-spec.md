@@ -348,4 +348,4 @@ Dec 27, 2026, after reviewing the first preview. These replace the matching line
 - Ages: 14 to 18 across the site. The privacy page adds "*Through age 21 for workforce development programs."
 - Pathways are never numbered in public copy. Use "AI and Workforce Readiness Pathway" and "Entrepreneurship and Financial Literacy Pathway".
 - No single accent line on the side of a box. Boxes get a full solid outline.
-- Each pathway page has a slot for a photo of Rehana teaching. Empty slots show in previews only.
+- Each pathway page shows Rehana at work, and the homepage has a book section. Stills now, silent clips when supplied. Clips never have sound.

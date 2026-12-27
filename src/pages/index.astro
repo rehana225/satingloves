@@ -8,6 +8,7 @@ import PillarGrid from '../components/PillarGrid.astro';
 import PlanSteps from '../components/PlanSteps.astro';
 import Outcomes from '../components/Outcomes.astro';
 import Guide from '../components/Guide.astro';
+import BookSection from '../components/BookSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { AUDIENCE_EYEBROW, DEFINITION, PATHWAY_1, PATHWAY_2 } from '../data/site';
@@ -53,6 +54,7 @@ const faqs = [
   <PlanSteps />
   <Outcomes items={['Ideas validated', 'Offers created and presented', 'Execution attempts completed', 'Pricing decisions explained', 'Paycheck and money decisions understood', 'Evidence presented with reflection']} />
   <Guide />
+  <BookSection />
   <FaqSection items={faqs} />
   <CallToAction title="Invest in young minds today. Multiply their opportunities tomorrow." body="Partner with Satin Gloves to bring practical, confidence-building economic experiences to the students you serve." />
 </Base>

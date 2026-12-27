@@ -1,0 +1,21 @@
+---
+// Copy comes from the existing book page, /books/satin-gloves.
+import Media from './Media.astro';
+---
+<section class="section" aria-labelledby="book">
+  <div class="wrap duo">
+    <div class="copy">
+      <p class="eyebrow">The book</p>
+      <h2 id="book">Satin Gloves</h2>
+      <p class="line">Why Capable Teens Stop Executing and How to Change It</p>
+      <p class="lead">Execution is a teachable skill. Satin Gloves explores why capable teens stop executing and how execution education can help them turn ideas into action.</p>
+      <div class="btns"><a class="btn btn-secondary" href="/books/satin-gloves">See the Book</a></div>
+    </div>
+    <Media spot="book" />
+  </div>
+</section>
+<style>
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+  .copy { display: grid; gap: 16px; }
+  @media (max-width: 899px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+</style>

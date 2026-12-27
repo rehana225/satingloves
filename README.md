@@ -15,7 +15,7 @@ Live at https://satingloves.org since Dec 27, 2026. Built with Astro from `src/`
 
 - **Logo:** replace `public/images/satin-gloves-logo.png`. The header uses the shield from that file; its position is set by `CREST` in `scripts/images.mjs`.
 - **Founder photo:** replace `public/images/rehana-mohamed-founder.jpg`. Web sizes are made at build time, by resizing only.
-- **Teaching photos:** add `public/images/teaching-ai-workforce.jpg` and `public/images/teaching-financial-literacy.jpg` (landscape). Until then the slots show in previews only.
+- **Teaching and book pictures:** stills are in `public/images/` and listed in `src/data/media.mjs`. Add a silent clip with the same name in `public/video/` and it plays instead.
 - **Shared copy, bio and pathways:** `src/data/site.ts`.
 - **Booking link and analytics:** environment variables in Netlify, listed in `.env.example`. Blank means off.
 - **Existing pages:** the build carries the current site's other pages along at the same addresses. Set `KEEP_EXISTING_PAGES=false` to stop.

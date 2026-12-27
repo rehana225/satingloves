@@ -1,0 +1,39 @@
+---
+import { clip, MEDIA, stills } from '../data/media.mjs';
+interface Props { spot: 'ai' | 'money' | 'book' }
+const { spot } = Astro.props;
+const img = stills[spot];
+const video = clip(spot);
+const alt = MEDIA[spot].alt;
+---
+{img && (
+  <div class="media">
+    {video
+      ? <Fragment>
+          <video src={video} poster={img.src} width={img.width} height={img.height} muted loop playsinline preload="none" aria-label={alt}></video>
+          <button type="button">Play</button>
+        </Fragment>
+      : <img src={img.src} srcset={img.srcset} sizes="(max-width: 899px) 92vw, 560px" width={img.width} height={img.height} alt={alt} loading="lazy" decoding="async" />}
+  </div>
+)}
+<script>
+  // Silent clips play while on screen. They never start for visitors who ask for less motion.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.media:has(video)').forEach((box) => {
+    const v = box.querySelector('video')!;
+    const b = box.querySelector('button')!;
+    v.muted = true;
+    let wanted = !calm;
+    const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; };
+    v.addEventListener('play', label);
+    v.addEventListener('pause', label);
+    b.addEventListener('click', () => { wanted = v.paused; if (v.paused) void v.play(); else v.pause(); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.35 }).observe(box);
+  });
+</script>
+<style>
+  .media { position: relative; }
+  img, video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); box-shadow: var(--shadow-card); background: var(--ink); }
+  button { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--cream); font: 700 0.95rem var(--sans); cursor: pointer; }
+  button:focus-visible { outline-color: var(--gold-bright); }
+</style>
