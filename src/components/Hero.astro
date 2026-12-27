@@ -14,18 +14,37 @@ import { AUDIENCE_EYEBROW, CTA, PAIN_LINE } from '../data/site';
       </div>
     </div>
     <figure class="face">
-      <img src="/images/founder-teaching.jpg" width="702" height="796" alt="Rehana Mohamed, founder of Satin Gloves, smiling beside a flip chart that reads Prompt 101" fetchpriority="high" />
-      <figcaption><strong>Rehana Mohamed</strong><span>Founder, educator and speaker</span></figcaption>
+      <video src="/video/founder-flip-chart.mp4" poster="/images/founder-flip-chart.jpg" width="720" height="720" muted loop playsinline preload="metadata" aria-label="Rehana Mohamed, founder of Satin Gloves, writing on a flip chart as she teaches"></video>
+      <button type="button">Play</button>
+      <figcaption><strong>Rehana Mohamed</strong><span>Founder, Educator, and Speaker</span></figcaption>
     </figure>
   </div>
   <div class="wrap doorsrow"><DoorPanel /></div>
 </section>
+<script>
+  // Silent clip. Plays while on screen, and waits for a click if the visitor asks for less motion.
+  const face = document.querySelector<HTMLElement>('.face');
+  const v = face?.querySelector('video');
+  const b = face?.querySelector('button');
+  if (face && v && b) {
+    v.muted = true;
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', `${b.textContent} video`); };
+    v.addEventListener('play', label);
+    v.addEventListener('pause', label);
+    label();
+    b.addEventListener('click', () => { wanted = v.paused; if (v.paused) void v.play(); else v.pause(); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 }).observe(face);
+  }
+</script>
 <style>
   .hero { padding-block: 56px 72px; }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 56px; align-items: center; }
   .face { margin: 0; position: relative; }
-  .face img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-  .face figcaption { position: absolute; left: 3%; bottom: 2.6%; min-width: 49.5%; min-height: 12.6%; align-content: center; display: grid; background: var(--card); border: 2px solid var(--gold-bright); border-radius: 14px; padding: 10px 16px; line-height: 1.35; }
+  .face video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .face figcaption { position: absolute; left: 14px; bottom: 14px; display: grid; background: var(--card); border: 2px solid var(--gold-bright); border-radius: 14px; padding: 10px 16px; line-height: 1.35; }
+  .face button { position: absolute; right: 14px; top: 14px; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--cream); font: 700 0.95rem var(--sans); cursor: pointer; }
+  .face button:focus-visible { outline-color: var(--gold-bright); }
   .face strong { font-family: var(--serif); font-size: 1.15rem; }
   .face span { font-size: .9rem; color: var(--muted); }
   .hero .doorsrow { display: block; max-width: 760px; margin-top: 56px; }
