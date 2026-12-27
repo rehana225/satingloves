@@ -345,3 +345,4 @@ Dec 27, 2026, after reviewing the first preview. These replace the matching line
 
 - Colors: no green or teal anywhere. Purple and gold on cream only.
 - Pathway cards: the colored outline goes around the full block, not only the top edge. Pathway 1 is gold, Pathway 2 is purple.
+- Ages: 14 to 18 across the site. The privacy page adds "*Through age 21 for workforce development programs."
