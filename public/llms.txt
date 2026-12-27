@@ -33,4 +33,5 @@ AI runs across each pillar as a supervised tool. The student still decides, vali
 ## Key pages
 
 - [Homepage](https://satingloves.org/)
+- [About the founder](https://satingloves.org/about)
 - [Start a partnership conversation](https://satingloves.org/partner)
