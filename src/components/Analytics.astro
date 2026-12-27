@@ -1,0 +1,36 @@
+---
+// Each tag loads only when its environment variable is set in Netlify.
+const e = import.meta.env;
+const ids = { ga: e.PUBLIC_GA4_ID, gtm: e.PUBLIC_GTM_ID, meta: e.PUBLIC_META_PIXEL_ID, li: e.PUBLIC_LINKEDIN_PARTNER_ID };
+---
+{ids.ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ids.ga}`} />}
+{(ids.ga || ids.gtm || ids.meta || ids.li) && (
+  <script is:inline define:vars={{ ids }}>
+    window.dataLayer = window.dataLayer || [];
+    const load = (src) => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
+    if (ids.ga) { window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', ids.ga); }
+    if (ids.gtm) { dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); load('https://www.googletagmanager.com/gtm.js?id=' + ids.gtm); }
+    if (ids.meta) {
+      const f = (window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
+      window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+      load('https://connect.facebook.net/en_US/fbevents.js'); fbq('init', ids.meta); fbq('track', 'PageView');
+    }
+    if (ids.li) {
+      window._linkedin_data_partner_ids = [ids.li];
+      window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = [];
+      load('https://snap.licdn.com/li.lms-analytics/insight.min.js');
+    }
+  </script>
+)}
+<script>
+  // Remember how this visit started, so the inquiry form can include it.
+  try {
+    if (!sessionStorage.getItem('sg_source')) {
+      const p = new URLSearchParams(location.search);
+      sessionStorage.setItem('sg_source', JSON.stringify({
+        utm_source: p.get('utm_source') ?? '', utm_medium: p.get('utm_medium') ?? '',
+        utm_campaign: p.get('utm_campaign') ?? '', landing_page: location.pathname,
+      }));
+    }
+  } catch { /* storage unavailable */ }
+</script>

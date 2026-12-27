@@ -1,0 +1,35 @@
+---
+import Flow from './Flow.astro';
+import { images, SIGNATURE, TRANSFORMATION } from '../data/site';
+---
+<footer>
+  <div class="wrap">
+    <a class="mark" href="/">
+      {images.logo
+        ? <img src={images.logo.src} width={images.logo.width} height={images.logo.height} alt="Satin Gloves" loading="lazy" />
+        : <span>Satin Gloves</span>}
+    </a>
+    <div class="say">
+      <p class="sig">{SIGNATURE}</p>
+      <Flow items={TRANSFORMATION} label="How students change" />
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/pathways/ai-workforce-readiness">Pathway 1: AI and Workforce Readiness</a></li>
+        <li><a href="/pathways/entrepreneurship-financial-literacy">Pathway 2: Entrepreneurship and Financial Literacy</a></li>
+        <li><a href="/partner">Partner</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--border); background: var(--cream); padding-block: 48px; }
+  footer .wrap { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 20rem); gap: 32px 48px; align-items: center; }
+  .mark { display: block; width: 160px; color: var(--teal-dark); font: 600 1.5rem var(--serif); text-decoration: none; }
+  .say { display: grid; gap: 16px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.98rem; line-height: 1.35; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  @media (max-width: 479px) { .say :global(.flow), .say :global(.flow li) { gap: 7px; } .say :global(.flow) { font-size: 1rem; } }
+  @media (max-width: 899px) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

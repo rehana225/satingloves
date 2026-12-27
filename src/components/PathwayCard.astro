@@ -1,0 +1,21 @@
+---
+import type { Pathway } from '../data/site';
+interface Props { pathway: Pathway; compact?: boolean }
+const { pathway: p, compact } = Astro.props;
+---
+<article class={`card pathway ${p.tone}`}>
+  <p class="eyebrow">{p.label}</p>
+  <h3>{p.title}</h3>
+  <p class="line">{p.line}</p>
+  {!compact && <p>{p.body}</p>}
+  {!compact && <ul class="chips">{p.chips.map((c) => <li>{c}</li>)}</ul>}
+  <a class={`btn ${p.tone === 'purple' ? 'btn-purple' : 'btn-primary'}`} href={p.href}>Explore {p.label}</a>
+</article>
+<style>
+  .pathway { border-top: 7px solid var(--tone); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; }
+  .teal { --tone: var(--teal); }
+  .purple { --tone: var(--purple); }
+  h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.12; color: var(--tone); }
+  .btn { margin-top: auto; }
+  @media (max-width: 759px) { .pathway { padding: 24px 20px; } }
+</style>

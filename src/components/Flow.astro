@@ -1,0 +1,5 @@
+---
+interface Props { items: string[]; label: string }
+const { items, label } = Astro.props;
+---
+<ol class="flow" aria-label={label}>{items.map((i) => <li>{i}</li>)}</ol>

@@ -1,0 +1,53 @@
+---
+import { CTA, images } from '../data/site';
+const { path } = Astro.props;
+const links = [
+  ['Home', '/'],
+  ['Pathway 1', '/pathways/ai-workforce-readiness'],
+  ['Pathway 2', '/pathways/entrepreneurship-financial-literacy'],
+  ['Partner', '/partner'],
+];
+---
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Satin Gloves, home">
+      {images.crest && <img src={images.crest.src} width={images.crest.width} height={images.crest.height} alt="Satin Gloves" />}
+      <span aria-hidden="true">Satin Gloves</span>
+    </a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        {links.map(([name, href]) => <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>)}
+      </ul>
+      <a class="btn btn-primary" href="/partner">{CTA}</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.toggle')!;
+  const site = b.closest('header')!;
+  site.classList.add('js');
+  const set = (open: boolean) => { b.setAttribute('aria-expanded', String(open)); site.classList.toggle('open', open); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  site.addEventListener('keydown', (e) => { if (e.key === 'Escape' && site.classList.contains('open')) { set(false); b.focus(); } });
+</script>
+<style>
+  .site { background: var(--cream); border-bottom: 1px solid var(--border); position: relative; z-index: 20; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; text-decoration: none; color: var(--teal-dark); font: 600 1.35rem/1 var(--serif); white-space: nowrap; }
+  .brand img { height: 48px; width: auto; }
+  nav, nav ul { display: flex; align-items: center; gap: 6px; }
+  nav { gap: 18px; }
+  nav li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--teal-dark); font-weight: 600; font-size: 0.98rem; text-decoration: underline 2px transparent; text-underline-offset: 8px; }
+  nav li a:hover, nav li a[aria-current] { color: var(--teal); text-decoration-color: var(--teal); }
+  .toggle { display: none; min-height: 44px; padding: 0 18px; border: 2px solid var(--teal); border-radius: var(--radius-pill); background: var(--card); color: var(--teal); font: 700 1rem var(--sans); cursor: pointer; }
+  @media (max-width: 959px) {
+    .bar { flex-wrap: wrap; padding-block: 12px; min-height: 64px; }
+    .brand img { height: 40px; }
+    .js .toggle { display: block; }
+    .js nav { display: none; }
+    nav, .js.open nav { display: grid; gap: 12px; width: 100%; padding-block: 4px 8px; }
+    nav ul { display: grid; gap: 0; align-items: stretch; }
+    nav li a { width: 100%; padding: 0; min-height: 48px; border-bottom: 1px solid var(--border); }
+  }
+</style>

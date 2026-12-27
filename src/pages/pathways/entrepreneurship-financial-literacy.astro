@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/BaseLayout.astro';
+import PathwayHero from '../../components/PathwayHero.astro';
+import PainSection from '../../components/PainSection.astro';
+import PlanSteps from '../../components/PlanSteps.astro';
+import Outcomes from '../../components/Outcomes.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import CrossLink from '../../components/CrossLink.astro';
+import { PATHWAY_1, PATHWAY_2 } from '../../data/site';
+
+const faqs = [
+  { q: 'Are entrepreneurship education and financial readiness the same program?', a: 'No. They are distinct entry points. A school may choose one or sequence both.' },
+  { q: 'What does financial readiness cover?', a: 'Paycheck literacy, gross vs net pay, taxes and deductions, benefits, and money decisions for employment and adulthood.' },
+];
+---
+<Base path={PATHWAY_2.href} title="Entrepreneurship and Financial Literacy | Satin Gloves" crumb={PATHWAY_2.title} service={PATHWAY_2} faqs={faqs}
+  description="Entrepreneurship education and financial literacy for schools and workforce partners, helping students create value, understand money, and multiply what is possible.">
+  <PathwayHero pathway={PATHWAY_2} other={PATHWAY_1} sub={PATHWAY_2.body} signature />
+  <PainSection title="Economic education is not economic participation."
+    points={['Exposure without execution.', 'Potential is not proof.', 'Instructions can become a ceiling.', 'Confidence should come from evidence.']} />
+
+  <section class="section" aria-labelledby="entry">
+    <div class="wrap">
+      <div class="head"><h2 id="entry">Two distinct entry points</h2><p>A school may need one entry point without the other, or sequence both. They are related pillars, not the same program.</p></div>
+      <div class="grid two">
+        <article class="card a">
+          <h3>Entrepreneurship education</h3>
+          <p>Students see opportunity, shape an idea, understand a customer, price an offer, test it in the real world, receive feedback, and reflect.</p>
+          <ol class="chips" aria-label="Entrepreneurship sequence">{['Idea', 'Validation', 'Pricing', 'Offer', 'First Sale', 'Reflection'].map((s) => <li>{s}</li>)}</ol>
+        </article>
+        <article class="card b">
+          <h3>Financial readiness for employment and adulthood</h3>
+          <p>Students learn paycheck literacy, gross vs net pay, taxes and deductions, benefits, spending and saving decisions, and employment choices.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ai">
+    <div class="wrap ai">
+      <h2 id="ai">AI supports the pillars. It does not replace them.</h2>
+      <p class="lead">Students may use AI to brainstorm, research, draft, organize, and compare options. The student still decides, validates with real people, understands the money, and brings back proof.</p>
+    </div>
+  </section>
+
+  <PlanSteps />
+  <Outcomes items={['Offers created and presented', 'Customer validation attempts', 'Pricing decisions explained', 'Paycheck decisions understood', 'Evidence and reflection']} />
+  <FaqSection items={faqs} />
+  <CallToAction title="Invest in young minds today. Multiply their opportunities tomorrow." href={PATHWAY_2.partnerHref} tone="purple" />
+  <CrossLink pathway={PATHWAY_1} />
+</Base>
+<style>
+  article { display: grid; gap: 16px; align-content: start; padding: 32px; }
+  h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+  .a { border-top: 7px solid var(--purple); } .a h3 { color: var(--purple); }
+  .b { border-top: 7px solid var(--gold-bright); }
+  .ai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; align-items: center; }
+  @media (max-width: 759px) { article { padding: 24px 20px; } .ai { grid-template-columns: minmax(0, 1fr); } }
+</style>

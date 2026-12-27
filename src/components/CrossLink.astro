@@ -1,0 +1,6 @@
+---
+import PathwayCard from './PathwayCard.astro';
+import type { Pathway } from '../data/site';
+interface Props { pathway: Pathway }
+---
+<section class="section" aria-label="The other pathway"><div class="wrap"><PathwayCard pathway={Astro.props.pathway} compact /></div></section>

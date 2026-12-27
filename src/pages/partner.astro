@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/BaseLayout.astro';
+import FounderPhoto from '../components/FounderPhoto.astro';
+import PartnerForm from '../components/PartnerForm.astro';
+import { AUDIENCE_EYEBROW, BOOKING_URL, FOUNDER_BIO } from '../data/site';
+---
+<Base path="/partner" title="Start a Partnership Conversation | Satin Gloves" crumb="Partner"
+  description="Tell Satin Gloves about your students, your focus, and your timing. Choose Pathway 1, Pathway 2, or both.">
+  <section class="intro" aria-labelledby="title">
+    <div class="wrap layout">
+      <div class="side">
+        <p class="eyebrow">{AUDIENCE_EYEBROW}</p>
+        <h1 id="title">Start a partnership conversation.</h1>
+        <p class="lead">Tell us about your students, your focus, and your timing. Choose Pathway 1, Pathway 2, or both.</p>
+        <div class="who"><div class="photo"><FounderPhoto sizes="(max-width: 479px) 140px, 210px" eager /></div><p>{FOUNDER_BIO}</p></div>
+        {BOOKING_URL && <p class="ready">Already know you want to talk? <a href={BOOKING_URL} target="_blank" rel="noopener">Book a fit call.<span class="new"> (opens in a new tab)</span></a></p>}
+      </div>
+      <PartnerForm />
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-block: 56px var(--section); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 56px; align-items: start; }
+  .side { display: grid; gap: 20px; }
+  h1 { font-size: clamp(2.4rem, 4.4vw, 3.4rem); }
+  .who { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 8px; }
+  .new { font-size: 0.9rem; }
+  .ready a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+  @media (max-width: 959px) { .intro { padding-top: 32px; } .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 479px) { .who { grid-template-columns: 140px minmax(0, 1fr); gap: 16px; } }
+</style>

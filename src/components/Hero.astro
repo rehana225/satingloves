@@ -1,0 +1,26 @@
+---
+import DoorPanel from './DoorPanel.astro';
+import { AUDIENCE_EYEBROW, CTA, PAIN_LINE } from '../data/site';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">{AUDIENCE_EYEBROW}</p>
+      <h1 id="hero-title">{PAIN_LINE}</h1>
+      <p class="lead">Satin Gloves cultivates young minds through entrepreneurship education, financial literacy, and workforce readiness, with AI taught as a supervised tool. Students learn to think, decide, test ideas in the real world, and bring back proof of what they can do.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/partner">{CTA}</a>
+        <a class="btn btn-secondary" href="#pathways">Choose Your Focus</a>
+      </div>
+    </div>
+    <DoorPanel />
+  </div>
+</section>
+<style>
+  .hero { padding-block: 56px 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .copy { display: grid; gap: 22px; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.05; }
+  @media (min-width: 960px) { h1 { font-size: clamp(2.6rem, 4.9vw, 4rem); } }
+  @media (max-width: 959px) { .hero { padding-block: 36px 48px; } .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+</style>

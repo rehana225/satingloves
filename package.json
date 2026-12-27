@@ -1,0 +1,26 @@
+{
+  "name": "satingloves",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "dev": "npm run images && astro dev",
+    "build": "npm run images && astro check && astro build && node scripts/keep-existing-pages.mjs",
+    "preview": "astro preview",
+    "test": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}
