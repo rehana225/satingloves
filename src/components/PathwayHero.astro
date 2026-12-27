@@ -14,7 +14,7 @@ const { pathway: p, other, sub, signature } = Astro.props;
     <p class="lead">{sub}</p>
     {signature && <p class="sig">{SIGNATURE}</p>}
     <div class="btns">
-      <a class={`btn ${p.tone === 'purple' ? 'btn-purple' : 'btn-primary'}`} href={p.partnerHref}>{CTA}</a>
+      <a class={`btn ${p.tone === 'gold' ? 'btn-gold' : 'btn-primary'}`} href={p.partnerHref}>{CTA}</a>
       <a class="btn btn-secondary" href={other.href}>See {other.label}</a>
     </div>
     </div>
@@ -22,12 +22,12 @@ const { pathway: p, other, sub, signature } = Astro.props;
 </section>
 <style>
   .hero { padding-block: 64px 56px; border-top: 7px solid var(--tone); }
-  .teal { --tone: var(--teal); }
+  .gold { --tone: var(--gold-bright); }
   .purple { --tone: var(--purple); }
   .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px 64px; align-items: end; }
   .name, .more { display: grid; gap: 20px; }
-  h1 { color: var(--tone); max-width: 17ch; }
-  .sig { max-width: 40rem; color: var(--tone); }
+  h1 { color: var(--purple); max-width: 17ch; }
+  .sig { max-width: 40rem; color: var(--purple); }
   .btns { margin-top: 6px; }
   @media (max-width: 959px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 759px) { .hero { padding-block: 36px 40px; } }

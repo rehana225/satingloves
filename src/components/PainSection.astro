@@ -9,7 +9,7 @@ const { eyebrow, title, points, keyLine, clarifier } = Astro.props;
       <div class="head">{eyebrow && <p class="eyebrow">{eyebrow}</p>}<h2 id="problem">{title}</h2></div>
       <ul class={`points ${keyLine ? '' : 'wide'}`}>{points.map((p) => <li>{p}</li>)}</ul>
     </div>
-    {keyLine && <div class="key on-teal"><p class="keyline">{KEY_LINE}</p>{clarifier && <p>{clarifier}</p>}</div>}
+    {keyLine && <div class="key on-purple"><p class="keyline">{KEY_LINE}</p>{clarifier && <p>{clarifier}</p>}</div>}
   </div>
 </section>
 <style>
@@ -19,7 +19,7 @@ const { eyebrow, title, points, keyLine, clarifier } = Astro.props;
   .points li:last-child { border-bottom: 1px solid #D5C9B1; }
   .wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .wide li:nth-last-child(2) { border-bottom: 1px solid #D5C9B1; }
-  .key { background: var(--teal-dark); color: var(--cream); border-radius: var(--radius-card); padding: 40px 36px; display: grid; gap: 20px; border-left: 7px solid var(--gold-bright); }
+  .key { background: var(--ink); color: var(--cream); border-radius: var(--radius-card); padding: 40px 36px; display: grid; gap: 20px; border-left: 7px solid var(--gold-bright); }
   @media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } .key { padding: 28px 24px; } }
   @media (max-width: 759px) { .wide { grid-template-columns: minmax(0, 1fr); } .wide li:nth-last-child(2) { border-bottom: 0; } }
 </style>

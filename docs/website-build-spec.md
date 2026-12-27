@@ -337,3 +337,11 @@ Partner form captures pathway interest, organization, role, state, timing, and o
 Optional calendar appears after form submit and as a secondary ready-buyer link, using only the exact booking link Rehana supplies.
 Keyboard navigation and focus states work.
 Netlify preview is reviewed and approved before production merge or domain change.
+---
+
+## Changes Rehana made after this brief
+
+Dec 27, 2026, after reviewing the first preview. These replace the matching lines above.
+
+- Colors: no green or teal anywhere. Purple and gold on cream only.
+- Pathway cards: the colored outline goes around the full block, not only the top edge. Pathway 1 is gold, Pathway 2 is purple.

@@ -1,17 +1,17 @@
 ---
 import { CTA } from '../data/site';
-interface Props { title: string; body?: string; href?: string; tone?: 'teal' | 'purple' }
-const { title, body, href = '/partner', tone = 'teal' } = Astro.props;
+interface Props { title: string; body?: string; href?: string; tone?: 'gold' | 'purple' }
+const { title, body, href = '/partner', tone = 'purple' } = Astro.props;
 ---
 <section class="section" aria-labelledby="closing">
   <div class="wrap"><div class="card closing">
     <h2 id="closing">{title}</h2>
     {body && <p class="lead">{body}</p>}
-    <a class={`btn ${tone === 'purple' ? 'btn-purple' : 'btn-primary'}`} href={href}>{CTA}</a>
+    <a class={`btn ${tone === 'gold' ? 'btn-gold' : 'btn-primary'}`} href={href}>{CTA}</a>
   </div></div>
 </section>
 <style>
-  .closing { text-align: center; display: grid; justify-items: center; gap: 22px; padding: 64px 32px; border-top: 7px solid var(--gold-bright); }
+  .closing { text-align: center; display: grid; justify-items: center; gap: 22px; padding: 64px 32px; border: 4px solid var(--gold-bright); }
   h2 { max-width: 20ch; }
   @media (max-width: 759px) { .closing { padding: 40px 20px; } }
 </style>

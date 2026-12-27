@@ -30,7 +30,7 @@ export type Pathway = {
   chips: string[];
   href: string;
   partnerHref: string;
-  tone: 'teal' | 'purple';
+  tone: 'gold' | 'purple';
 };
 
 export const PATHWAY_1: Pathway = {
@@ -42,7 +42,7 @@ export const PATHWAY_1: Pathway = {
   chips: ['Supervised AI', 'Judgment', 'Real-world proof'],
   href: '/pathways/ai-workforce-readiness',
   partnerHref: '/partner?pathway=ai-workforce-readiness',
-  tone: 'teal',
+  tone: 'gold',
 };
 
 export const PATHWAY_2: Pathway = {

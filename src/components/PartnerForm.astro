@@ -84,14 +84,14 @@ const funding = ['District funds', 'Grant', 'Perkins or CTE funds', 'Sponsorship
   form { display: grid; gap: 20px; padding: 32px; }
   .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-items: end; }
   label:not(.pick) { display: grid; gap: 7px; font-weight: 600; font-size: 1rem; line-height: 1.4; }
-  input:not([type='radio'], [type='checkbox'], [type='hidden']), select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid #8A8F85; border-radius: 12px; background: #fff; color: var(--teal-dark); font: 400 1rem/1.5 var(--sans); }
+  input:not([type='radio'], [type='checkbox'], [type='hidden']), select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1.5px solid #8C8294; border-radius: 12px; background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--sans); }
   textarea { resize: vertical; }
   :is(input, select, textarea):focus-visible { outline: 3px solid var(--purple); outline-offset: 1px; border-radius: 12px; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
   legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
   .pick { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; line-height: 1.4; }
-  .pick:has(:checked) { border-color: var(--teal); background: #EEF3EE; }
-  .pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--teal); }
+  .pick:has(:checked) { border-color: var(--purple); background: #F1EBF6; }
+  .pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--purple); }
   .consent { align-items: start; }
   .chosen { padding: 14px 16px; border-left: 5px solid var(--gold-bright); border-radius: 8px; background: var(--cream); font-weight: 600; }
   .req, .privacy { color: var(--muted); font-size: 0.95rem; }
