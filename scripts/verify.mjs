@@ -1,6 +1,6 @@
 // Checks the built site against the rules in docs/website-build-spec.md. Run after `npm run build`.
 import { readFileSync, existsSync } from 'node:fs';
-const pages = { '/': 'index', '/pathways/ai-workforce-readiness': 'pathways/ai-workforce-readiness', '/pathways/entrepreneurship-financial-literacy': 'pathways/entrepreneurship-financial-literacy', '/partner': 'partner', '/partner/thank-you': 'partner/thank-you' };
+const pages = { '/': 'index', '/pathways/ai-workforce-readiness': 'pathways/ai-workforce-readiness', '/pathways/entrepreneurship-financial-literacy': 'pathways/entrepreneurship-financial-literacy', '/about': 'about', '/partner': 'partner', '/partner/thank-you': 'partner/thank-you' };
 let bad = 0;
 const check = (ok, msg) => { if (!ok) { bad++; console.error('FAIL', msg); } };
 const decode = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');

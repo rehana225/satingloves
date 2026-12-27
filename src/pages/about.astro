@@ -1,0 +1,59 @@
+---
+// Copy comes from the About page already live on satingloves.org. Facts are unchanged.
+import Base from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import { CTA } from '../data/site';
+---
+<Base path="/about" title="About the Founder, Rehana Mohamed | Satin Gloves" crumb="About the Founder"
+  description="Rehana Mohamed founded Satin Gloves on the conviction that education should build capability, not dependency.">
+  <section class="intro" aria-labelledby="title">
+    <div class="wrap duo">
+      <div class="copy">
+        <p class="eyebrow">About the founder</p>
+        <h1 id="title">Meet Rehana.</h1>
+        <p class="lead">Rehana Mohamed founded Satin Gloves on a conviction she has carried through every career she has had: people deserve the ability to understand the things that affect their lives, and education should build capability, not dependency.</p>
+        <div class="btns"><a class="btn btn-primary" href="/partner">{CTA}</a></div>
+      </div>
+      <Media spot="founder" />
+    </div>
+  </section>
+  <section class="section" aria-labelledby="path">
+    <div class="wrap duo flip">
+      <Media spot="stage" />
+      <div class="copy">
+        <h2 id="path">Classroom first. Boardroom second.</h2>
+        <p>She was a teacher before she was an accountant. She began her accounting career at KPMG, one of the world's leading professional services firms, and built 16 years of accounting experience, including serving as CFO for two healthcare companies and fractional CFO work. She pursued a PhD because she valued education that deeply.</p>
+        <p>Born and raised in Louisiana, she is now based in Arizona, which is why Arizona schools came first, and Louisiana is never far behind.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="students">
+    <div class="wrap duo">
+      <div class="copy">
+        <h2 id="students">What students meet in a session</h2>
+        <p>That combination is what students meet in a Satin Gloves session. She doesn't teach young people to trust the answer. She teaches them to understand the numbers well enough to question it.</p>
+        <p class="keyline">You can outsource the work. <em>Do not outsource your understanding.</em></p>
+      </div>
+      <Media spot="classroom" />
+    </div>
+    <div class="wrap">
+      <figure>
+        <blockquote>&ldquo;Rehana's energy is great! She engaged the students in a deeper thought about the topic.&rdquo;</blockquote>
+        <figcaption><strong>Emily Maxwell</strong>, Director of K-12 College &amp; Career Readiness, Maricopa Unified School District</figcaption>
+        <a class="btn btn-secondary" href="/impact/maricopa">Read the case study</a>
+      </figure>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-block: 56px var(--section); }
+  h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center; }
+  .copy { display: grid; gap: 18px; }
+  .copy p:not(.eyebrow, .lead, .keyline) { font-size: 1.0625rem; }
+  .keyline { color: var(--purple); }
+  .keyline em { font-weight: 400; }
+  figure { margin: 56px 0 0; padding: 40px 36px; display: grid; gap: 18px; justify-items: center; text-align: center; background: var(--card); border: 4px solid var(--gold-bright); border-radius: var(--radius-card); }
+  blockquote { margin: 0; max-width: 44rem; font: 500 clamp(1.3rem, 2.2vw, 1.75rem)/1.35 var(--serif); text-wrap: balance; }
+  @media (max-width: 899px) { .intro { padding-top: 32px; } .duo { grid-template-columns: minmax(0, 1fr); gap: 28px; } figure { margin-top: 36px; padding: 28px 22px; } }
+</style>

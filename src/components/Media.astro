@@ -1,6 +1,6 @@
 ---
 import { clip, MEDIA, stills } from '../data/media.mjs';
-interface Props { spot: 'ai' | 'money' | 'book' }
+interface Props { spot: 'ai' | 'money' | 'book' | 'founder' | 'stage' | 'classroom' }
 const { spot } = Astro.props;
 const img = stills[spot];
 const video = clip(spot);

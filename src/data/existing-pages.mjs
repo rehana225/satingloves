@@ -3,7 +3,7 @@ export const EXISTING_PAGES = [
   '/schools', '/schools/cte', '/schools/curriculum', '/schools/arizona', '/schools/louisiana', '/schools/texas',
   '/schools/colorado', '/schools/tennessee', '/schools/california', '/programs', '/programs/entrepreneurship',
   '/programs/paycheck', '/resources', '/resources/funding-guide', '/resources/standards-guide',
-  '/resources/procurement-faq', '/impact', '/impact/maricopa', '/about', '/about/educator-pd', '/about/multi-school',
+  '/resources/procurement-faq', '/impact', '/impact/maricopa', '/about/educator-pd', '/about/multi-school',
   '/events', '/community', '/community/youth-organizations', '/community/workforce', '/community/families',
   '/community/sponsorship', '/workshop', '/speaking', '/books/satin-gloves', '/privacy',
 ];
