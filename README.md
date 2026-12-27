@@ -29,3 +29,5 @@ The root files are left in place on purpose, so merging the new site does not ch
 ## Partnership form
 
 `/partner` uses Netlify Forms with a honeypot and reCAPTCHA. In Netlify, turn on form detection, then add an email notification for `partnership-inquiry`.
+
+Alert emails list fields in the order they appear in the form, with labels made from the field names. The subject line, blank answers and `visit_details` (UTM source, medium, campaign, landing page, pathway link) are handled in the `formdata` listener in `src/components/PartnerForm.astro`.
