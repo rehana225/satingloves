@@ -11,7 +11,7 @@ import { has } from '../../data/media.mjs';
 import CrossLink from '../../components/CrossLink.astro';
 import { PATHWAY_1, PATHWAY_2 } from '../../data/site';
 
-const cols = ['Execution Loop stage', 'Permitted AI use', 'Student decision', 'Proof artifact'];
+const cols = ['Execution Loop stage', 'Permitted AI use', 'Student decision', 'Outcome'];
 const rows = [
   ['Learn', 'AI researches and explains options.', 'Student chooses what to investigate.', 'Research notes with sources and questions'],
   ['Practice', 'AI brainstorms and drafts.', 'Student selects and revises.', 'Draft with student decisions marked'],
@@ -64,21 +64,23 @@ const faqs = [
   <CrossLink pathway={PATHWAY_2} />
 </Base>
 <style>
-  table { width: 100%; border-collapse: separate; border-spacing: 0; padding: 0; overflow: hidden; text-align: left; }
-  thead th { background: var(--purple); color: var(--cream); padding: 16px 22px; font-size: 0.95rem; font-weight: 700; }
-  tbody th, td { padding: 20px 22px; vertical-align: top; border-top: 1px solid var(--border); }
-  tbody th { font: 600 1.35rem/1.25 var(--serif); color: var(--purple); white-space: nowrap; }
-  td:last-child { font-weight: 600; }
-  .tag { display: none; }
+  /* Each stage is a card. Its three parts step from left to center to right. */
+  table.card { display: grid; padding: 0; background: none; border: 0; box-shadow: none; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody { display: grid; gap: 18px; }
+  tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; background: var(--card); border: 2px solid var(--gold-bright); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 22px 26px 26px; }
+  tbody th { grid-column: 1 / -1; font: 600 1.45rem/1.25 var(--serif); color: var(--purple); text-align: left; }
+  td { display: block; padding: 0; text-align: left; line-height: 1.45; }
+  td:nth-child(3) { text-align: center; margin-top: 26px; }
+  td:nth-child(4) { text-align: right; margin-top: 52px; font-weight: 600; }
+  .tag { display: block; margin-bottom: 2px; font-size: 0.85rem; font-weight: 700; color: var(--gold-text); }
+  @media (max-width: 599px) {
+    tbody tr { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+    td { max-width: 82%; }
+    td:nth-child(3) { justify-self: center; margin-top: 0; }
+    td:nth-child(4) { justify-self: end; margin-top: 0; }
+  }
   .withphoto { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
   @media (max-width: 899px) { .withphoto { grid-template-columns: minmax(0, 1fr); } }
   .rails li { font: 600 1.25rem/1.3 var(--serif); border: 3px solid var(--gold-bright); box-shadow: none; }
-  @media (max-width: 899px) {
-    table.card { display: grid; gap: 16px; background: none; border: 0; box-shadow: none; overflow: visible; }
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tbody { display: grid; gap: 16px; }
-    tbody tr { display: grid; gap: 14px; background: var(--card); border: 2px solid var(--gold-bright); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 20px; }
-    tbody th, td { display: block; padding: 0; border: 0; }
-    .tag { display: block; font-size: 0.85rem; font-weight: 700; color: var(--gold-text); }
-  }
 </style>
