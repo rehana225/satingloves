@@ -51,7 +51,7 @@ if (existsSync(FOUNDER)) {
 
 // Stills listed in src/data/media.mjs.
 manifest.media = {};
-for (const [spot, file] of Object.entries({ ai: 'teaching-ai-workforce', money: 'teaching-financial-literacy', book: 'satin-gloves-book', founder: 'founder-seated', stage: 'founder-on-stage', classroom: 'founder-classroom' })) {
+for (const [spot, file] of Object.entries({ ai: 'teaching-ai-students', money: 'teaching-financial-literacy', book: 'satin-gloves-book', founder: 'founder-seated', stage: 'founder-on-stage', classroom: 'founder-classroom' })) {
   const src = `public/images/${file}.jpg`;
   if (!existsSync(src)) continue;
   const full = Math.min((await sharp(src).metadata()).width, 1200);

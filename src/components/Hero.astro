@@ -13,12 +13,22 @@ import { AUDIENCE_EYEBROW, CTA, PAIN_LINE } from '../data/site';
         <a class="btn btn-secondary" href="#pathways">Choose Your Focus</a>
       </div>
     </div>
-    <DoorPanel />
+    <figure class="face">
+      <img src="/images/founder-teaching.jpg" width="702" height="796" alt="Rehana Mohamed, founder of Satin Gloves, smiling beside a flip chart that reads Prompt 101" fetchpriority="high" />
+      <figcaption><strong>Rehana Mohamed</strong><span>Founder, educator and speaker</span></figcaption>
+    </figure>
   </div>
+  <div class="wrap doorsrow"><DoorPanel /></div>
 </section>
 <style>
   .hero { padding-block: 56px 72px; }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .face { margin: 0; position: relative; }
+  .face img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .face figcaption { position: absolute; left: 3%; bottom: 2.6%; min-width: 49.5%; min-height: 12.6%; align-content: center; display: grid; background: var(--card); border: 2px solid var(--gold-bright); border-radius: 14px; padding: 10px 16px; line-height: 1.35; }
+  .face strong { font-family: var(--serif); font-size: 1.15rem; }
+  .face span { font-size: .9rem; color: var(--muted); }
+  .hero .doorsrow { display: block; max-width: 760px; margin-top: 56px; }
   .copy { display: grid; gap: 22px; }
   h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.05; }
   @media (min-width: 960px) { h1 { font-size: clamp(2.6rem, 4.9vw, 4rem); } }
