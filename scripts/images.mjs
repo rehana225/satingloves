@@ -41,8 +41,8 @@ if (existsSync(FOUNDER)) {
   const widths = [320, 440, 640, 880, 1200].filter((w) => w < width).concat(Math.min(width, 1200));
   const set = { avif: [], webp: [] };
   for (const w of [...new Set(widths)]) {
-    await sharp(FOUNDER).resize({ width: w }).avif({ quality: 62 }).toFile(`${OUT}/founder-${w}.avif`);
-    await sharp(FOUNDER).resize({ width: w }).webp({ quality: 84 }).toFile(`${OUT}/founder-${w}.webp`);
+    await sharp(FOUNDER).toColorspace('srgb').resize({ width: w }).avif({ quality: 62 }).toFile(`${OUT}/founder-${w}.avif`);
+    await sharp(FOUNDER).toColorspace('srgb').resize({ width: w }).webp({ quality: 84 }).toFile(`${OUT}/founder-${w}.webp`);
     for (const f of ['avif', 'webp']) set[f].push(`/images/generated/founder-${w}.${f} ${w}w`);
   }
   manifest.founder = { src: '/images/rehana-mohamed-founder.jpg', width, height, avif: set.avif.join(', '), webp: set.webp.join(', ') };
