@@ -5,13 +5,13 @@ import PartnerForm from '../components/PartnerForm.astro';
 import { AUDIENCE_EYEBROW, BOOKING_URL, FOUNDER_BIO } from '../data/site';
 ---
 <Base path="/partner" title="Start a Partnership Conversation | Satin Gloves" crumb="Partner"
-  description="Tell Satin Gloves about your students, your focus, and your timing. Choose Pathway 1, Pathway 2, or both.">
+  description="Tell Satin Gloves about your students, your focus, and your timing. Choose one pathway or both.">
   <section class="intro" aria-labelledby="title">
     <div class="wrap layout">
       <div class="side">
         <p class="eyebrow">{AUDIENCE_EYEBROW}</p>
         <h1 id="title">Start a partnership conversation.</h1>
-        <p class="lead">Tell us about your students, your focus, and your timing. Choose Pathway 1, Pathway 2, or both.</p>
+        <p class="lead">Tell us about your students, your focus, and your timing. Choose one pathway or both.</p>
         <div class="who"><div class="photo"><FounderPhoto sizes="(max-width: 479px) 140px, 210px" eager /></div><p>{FOUNDER_BIO}</p></div>
         {BOOKING_URL && <p class="ready">Already know you want to talk? <a href={BOOKING_URL} target="_blank" rel="noopener">Book a fit call.<span class="new"> (opens in a new tab)</span></a></p>}
       </div>

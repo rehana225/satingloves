@@ -6,8 +6,8 @@ const { pathway: p, other, sub, signature } = Astro.props;
 <section class={`hero ${p.tone}`} aria-labelledby="title">
   <div class="wrap">
     <div class="name">
-    <p class="eyebrow">{p.label} · {AUDIENCE_EYEBROW}</p>
-    <h1 id="title">{p.title}</h1>
+    <p class="eyebrow">{AUDIENCE_EYEBROW}</p>
+    <h1 id="title">{p.title} Pathway</h1>
     <p class="line">{p.line}</p>
     </div>
     <div class="more">
@@ -15,7 +15,7 @@ const { pathway: p, other, sub, signature } = Astro.props;
     {signature && <p class="sig">{SIGNATURE}</p>}
     <div class="btns">
       <a class={`btn ${p.tone === 'gold' ? 'btn-gold' : 'btn-primary'}`} href={p.partnerHref}>{CTA}</a>
-      <a class="btn btn-secondary" href={other.href}>See {other.label}</a>
+      <a class="btn btn-secondary" href={other.href}>See {other.title}</a>
     </div>
     </div>
   </div>

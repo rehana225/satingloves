@@ -3,16 +3,16 @@ import type { Pathway } from '../data/site';
 interface Props { pathway: Pathway; compact?: boolean }
 const { pathway: p, compact } = Astro.props;
 ---
-<article class={`card pathway ${p.tone}`}>
-  <p class="eyebrow">{p.label}</p>
+<article class={`card pathway ${p.tone} ${compact ? 'compact' : ''}`}>
   <h3>{p.title}</h3>
   <p class="line">{p.line}</p>
   {!compact && <p>{p.body}</p>}
   {!compact && <ul class="chips">{p.chips.map((c) => <li>{c}</li>)}</ul>}
-  <a class={`btn ${p.tone === 'gold' ? 'btn-gold' : 'btn-primary'}`} href={p.href}>Explore {p.label}</a>
+  <a class={`btn ${p.tone === 'gold' ? 'btn-gold' : 'btn-primary'}`} href={p.href}>Explore {p.title}</a>
 </article>
 <style>
   .pathway { border: 4px solid var(--tone); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 32px; }
+  .compact { align-items: center; text-align: center; }
   .gold { --tone: var(--gold-bright); }
   .purple { --tone: var(--purple); }
   h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.12; color: var(--purple); }

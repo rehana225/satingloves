@@ -13,7 +13,7 @@ import { BOOKING_URL, PATHWAY_1, PATHWAY_2 } from '../../data/site';
           <div id="calendar" data-url={BOOKING_URL}><a class="btn btn-secondary" href={BOOKING_URL}>Book a partnership fit call</a></div>
         </div>
       ) : (
-        <div class="btns"><a class="btn btn-secondary" href={PATHWAY_1.href}>See Pathway 1</a><a class="btn btn-secondary" href={PATHWAY_2.href}>See Pathway 2</a></div>
+        <div class="btns"><a class="btn btn-secondary" href={PATHWAY_1.href}>See {PATHWAY_1.title}</a><a class="btn btn-secondary" href={PATHWAY_2.href}>See {PATHWAY_2.title}</a></div>
       )}
     </div>
   </section>

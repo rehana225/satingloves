@@ -3,8 +3,8 @@ import { CTA, images } from '../data/site';
 const { path } = Astro.props;
 const links = [
   ['Home', '/'],
-  ['Pathway 1', '/pathways/ai-workforce-readiness'],
-  ['Pathway 2', '/pathways/entrepreneurship-financial-literacy'],
+  ['AI and Workforce|Readiness Pathway', '/pathways/ai-workforce-readiness'],
+  ['Entrepreneurship and|Financial Literacy Pathway', '/pathways/entrepreneurship-financial-literacy'],
   ['Partner', '/partner'],
 ];
 ---
@@ -17,7 +17,7 @@ const links = [
     <button class="toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <ul>
-        {links.map(([name, href]) => <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>)}
+        {links.map(([name, href]) => <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name.split('|').map((part, i) => <Fragment>{i > 0 && ' '}<span>{part}</span></Fragment>)}</a></li>)}
       </ul>
       <a class="btn btn-primary" href="/partner">{CTA}</a>
     </nav>
@@ -38,16 +38,16 @@ const links = [
   .brand img { height: 48px; width: auto; }
   nav, nav ul { display: flex; align-items: center; gap: 6px; }
   nav { gap: 18px; }
-  nav li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); font-weight: 600; font-size: 0.98rem; text-decoration: underline 2px transparent; text-underline-offset: 8px; }
-  nav li a:hover, nav li a[aria-current] { color: var(--purple); text-decoration-color: var(--purple); }
+  nav li a { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 2px 0; margin: 0 9px; line-height: 1.3; white-space: nowrap; color: var(--ink); font-weight: 600; font-size: 0.98rem; text-decoration: none; border-bottom: 2px solid transparent; }
+  nav li a:hover, nav li a[aria-current] { color: var(--purple); border-bottom-color: var(--purple); }
   .toggle { display: none; min-height: 44px; padding: 0 18px; border: 2px solid var(--purple); border-radius: var(--radius-pill); background: var(--card); color: var(--purple); font: 700 1rem var(--sans); cursor: pointer; }
-  @media (max-width: 959px) {
+  @media (max-width: 1119px) {
     .bar { flex-wrap: wrap; padding-block: 12px; min-height: 64px; }
     .brand img { height: 40px; }
     .js .toggle { display: block; }
     .js nav { display: none; }
     nav, .js.open nav { display: grid; gap: 12px; width: 100%; padding-block: 4px 8px; }
     nav ul { display: grid; gap: 0; align-items: stretch; }
-    nav li a { width: 100%; padding: 0; min-height: 48px; border-bottom: 1px solid var(--border); }
+    nav li a { display: block; width: 100%; margin: 0; padding: 12px 0; white-space: normal; min-height: 48px; border-bottom: 1px solid var(--border); }
   }
 </style>

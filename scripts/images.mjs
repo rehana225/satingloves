@@ -49,4 +49,19 @@ if (existsSync(FOUNDER)) {
   if (Math.max(width, height) < 1600) console.warn(`NOTE: ${FOUNDER} is ${width}x${height}. The brief asks for 1600px or more on the longest side.`);
 } else console.warn(`MISSING ASSET: ${FOUNDER}. The photo is left out.`);
 
+// Stills listed in src/data/media.mjs.
+manifest.media = {};
+for (const [spot, file] of Object.entries({ ai: 'teaching-ai-workforce', money: 'teaching-financial-literacy', book: 'satin-gloves-book' })) {
+  const src = `public/images/${file}.jpg`;
+  if (!existsSync(src)) continue;
+  const full = Math.min((await sharp(src).metadata()).width, 1200);
+  const sizes = [...new Set([Math.min(640, full), full])];
+  let last;
+  for (const width of sizes) last = await sharp(src).rotate().toColorspace('srgb').resize({ width }).webp({ quality: 84 }).toFile(`${OUT}/${file}-${width}.webp`);
+  manifest.media[spot] = {
+    src: `/images/generated/${file}-${full}.webp`, width: last.width, height: last.height,
+    srcset: sizes.map((w) => `/images/generated/${file}-${w}.webp ${w}w`).join(', '),
+  };
+}
+
 await writeFile('src/data/images.json', JSON.stringify(manifest, null, 2));

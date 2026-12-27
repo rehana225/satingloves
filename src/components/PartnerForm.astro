@@ -2,8 +2,8 @@
 import { PATHWAY_1, PATHWAY_2 } from '../data/site';
 const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming,Other'.split(',');
 const pathways = [
-  [PATHWAY_1.id, 'Pathway 1: AI and Workforce Readiness'],
-  [PATHWAY_2.id, 'Pathway 2: Entrepreneurship and Financial Literacy'],
+  [PATHWAY_1.id, 'AI and Workforce Readiness Pathway'],
+  [PATHWAY_2.id, 'Entrepreneurship and Financial Literacy Pathway'],
   ['both', 'Both pathways'],
   ['not-sure', 'Not sure yet'],
 ];
@@ -64,7 +64,7 @@ const funding = ['District funds', 'Grant', 'Perkins or CTE funds', 'Sponsorship
   // and all tracking on one labeled line at the end.
   form.addEventListener('formdata', ({ formData: d }) => {
     const get = (k: string) => String(d.get(k) ?? '').trim();
-    const focus = get('pathway_interest').split(':')[0];
+    const focus = get('pathway_interest');
     d.set('subject', `New partnership inquiry: ${get('organization')}, ${get('state')} (${focus})`);
     let source: Record<string, string> = {};
     try { source = JSON.parse(sessionStorage.getItem('sg_source') ?? '{}'); } catch { /* storage unavailable */ }
@@ -101,7 +101,7 @@ const funding = ['District funds', 'Grant', 'Perkins or CTE funds', 'Sponsorship
   .pick:has(:checked) { border-color: var(--purple); background: #F1EBF6; }
   .pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--purple); }
   .consent { align-items: start; }
-  .chosen { padding: 14px 16px; border-left: 5px solid var(--gold-bright); border-radius: 8px; background: var(--cream); font-weight: 600; }
+  .chosen { padding: 14px 16px; border: 2px solid var(--gold-bright); border-radius: 8px; background: var(--cream); font-weight: 600; }
   .req, .privacy { color: var(--muted); font-size: 0.95rem; }
   .privacy a { display: inline-flex; min-height: 44px; align-items: center; }
   .privacy { margin-block: -14px; }
