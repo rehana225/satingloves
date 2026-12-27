@@ -1,15 +1,21 @@
 ---
-import { KEY_LINE } from '../data/site';
-interface Props { eyebrow?: string; title: string; points: string[]; keyLine?: boolean; clarifier?: string }
-const { eyebrow, title, points, keyLine, clarifier } = Astro.props;
+import ActionPhoto from './ActionPhoto.astro';
+import { showSlot } from '../data/photos.mjs';
+interface Props { eyebrow?: string; title: string; points: string[]; keyLine?: boolean; clarifier?: boolean; photo?: 'ai' | 'money' }
+const { eyebrow, title, points, keyLine, clarifier, photo } = Astro.props;
+const side = photo && showSlot(photo);
 ---
 <section class="section" aria-labelledby="problem">
-  <div class={`wrap ${keyLine ? 'split' : ''}`}>
+  <div class={`wrap ${keyLine || side ? 'split' : ''}`}>
     <div>
       <div class="head">{eyebrow && <p class="eyebrow">{eyebrow}</p>}<h2 id="problem">{title}</h2></div>
-      <ul class={`points ${keyLine ? '' : 'wide'}`}>{points.map((p) => <li>{p}</li>)}</ul>
+      <ul class={`points ${keyLine || side ? '' : 'wide'}`}>{points.map((p) => <li>{p}</li>)}</ul>
     </div>
-    {keyLine && <div class="key on-purple"><p class="keyline">{KEY_LINE}</p>{clarifier && <p>{clarifier}</p>}</div>}
+    {keyLine && <div class="key on-purple">
+      <p class="keyline">You can outsource the work. <em>Do not outsource your understanding.</em></p>
+      {clarifier && <div class="villain"><p>The villain is <em>unguided use</em>.</p><p class="small">Not AI. Not students. Not teachers.</p></div>}
+    </div>}
+    {side && <ActionPhoto spot={photo!} />}
   </div>
 </section>
 <style>
@@ -19,7 +25,9 @@ const { eyebrow, title, points, keyLine, clarifier } = Astro.props;
   .points li:last-child { border-bottom: 1px solid #D5C9B1; }
   .wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .wide li:nth-last-child(2) { border-bottom: 1px solid #D5C9B1; }
-  .key { background: var(--ink); color: var(--cream); border-radius: var(--radius-card); padding: 40px 36px; display: grid; gap: 20px; border-left: 7px solid var(--gold-bright); }
+  .key { background: var(--ink); color: var(--cream); border-radius: var(--radius-card); padding: 40px 36px; display: grid; gap: 20px; border: 4px solid var(--gold-bright); }
+  .villain { display: grid; gap: 6px; font-size: 1.125rem; }
+  .small { font-size: 0.95rem; }
   @media (max-width: 899px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } .key { padding: 28px 24px; } }
   @media (max-width: 759px) { .wide { grid-template-columns: minmax(0, 1fr); } .wide li:nth-last-child(2) { border-bottom: 0; } }
 </style>

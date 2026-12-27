@@ -49,4 +49,16 @@ if (existsSync(FOUNDER)) {
   if (Math.max(width, height) < 1600) console.warn(`NOTE: ${FOUNDER} is ${width}x${height}. The brief asks for 1600px or more on the longest side.`);
 } else console.warn(`MISSING ASSET: ${FOUNDER}. The photo is left out.`);
 
+// Photos of Rehana teaching, one per pathway page. See src/data/photos.mjs.
+manifest.teaching = {};
+for (const [slot, file] of Object.entries({ ai: 'teaching-ai-workforce', money: 'teaching-financial-literacy' })) {
+  const src = `public/images/${file}.jpg`;
+  if (!existsSync(src)) continue;
+  const w = Math.min((await sharp(src).metadata()).width, 1200);
+  for (const x of new Set([Math.min(640, w), w])) {
+    await sharp(src).rotate().toColorspace('srgb').resize({ width: x }).webp({ quality: 84 }).toFile(`${OUT}/${file}-${x}.webp`);
+  }
+  manifest.teaching[slot] = { src: `/images/generated/${file}-${w}.webp`, srcset: [...new Set([Math.min(640, w), w])].map((x) => `/images/generated/${file}-${x}.webp ${x}w`).join(', ') };
+}
+
 await writeFile('src/data/images.json', JSON.stringify(manifest, null, 2));

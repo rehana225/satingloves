@@ -6,6 +6,8 @@ import PlanSteps from '../../components/PlanSteps.astro';
 import Outcomes from '../../components/Outcomes.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import CallToAction from '../../components/CallToAction.astro';
+import ActionPhoto from '../../components/ActionPhoto.astro';
+import { showSlot } from '../../data/photos.mjs';
 import CrossLink from '../../components/CrossLink.astro';
 import { PATHWAY_1, PATHWAY_2 } from '../../data/site';
 
@@ -20,7 +22,7 @@ const rows = [
 const guardrails = ['Supervised use', 'Educator controls', 'Student data and privacy', 'School AI policy alignment', 'Assessment of AI-assisted work', 'Showing thinking, not just output'];
 // Answers are drawn only from copy already on this page.
 const faqs = [
-  { q: 'How is AI supervised in Pathway 1?', a: 'Each stage of the Execution Loop names the permitted AI use, the decision the student makes, and the proof the student brings back. Supervised use, educator controls, and school AI policy alignment are design principles of the pathway.' },
+  { q: 'How is AI supervised in the AI and Workforce Readiness Pathway?', a: 'Each stage of the Execution Loop names the permitted AI use, the decision the student makes, and the proof the student brings back. Supervised use, educator controls, and school AI policy alignment are design principles of the pathway.' },
   { q: 'What proof do students produce?', a: 'Research notes with sources and questions, drafts with student decisions marked, validation notes and feedback, a reflection with the next decision, and an improved version with evidence of change.' },
 ];
 ---
@@ -48,7 +50,10 @@ const faqs = [
   <section class="section" aria-labelledby="guardrails">
     <div class="wrap">
       <div class="head"><p class="eyebrow">Design principles</p><h2 id="guardrails">Guardrails schools can stand behind.</h2></div>
-      <ul class="grid three rails">{guardrails.map((g) => <li class="card">{g}</li>)}</ul>
+      <div class={showSlot('ai') ? 'withphoto' : ''}>
+        <ActionPhoto spot="ai" />
+        <ul class={`grid rails ${showSlot('ai') ? 'two' : 'three'}`}>{guardrails.map((g) => <li class="card">{g}</li>)}</ul>
+      </div>
     </div>
   </section>
 
@@ -65,7 +70,9 @@ const faqs = [
   tbody th { font: 600 1.35rem/1.25 var(--serif); color: var(--purple); white-space: nowrap; }
   td:last-child { font-weight: 600; }
   .tag { display: none; }
-  .rails li { font: 600 1.25rem/1.3 var(--serif); border-left: 5px solid var(--gold-bright); }
+  .withphoto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; }
+  @media (max-width: 899px) { .withphoto { grid-template-columns: minmax(0, 1fr); } }
+  .rails li { font: 600 1.25rem/1.3 var(--serif); border: 3px solid var(--gold-bright); box-shadow: none; }
   @media (max-width: 899px) {
     table.card { display: grid; gap: 16px; background: none; border: 0; box-shadow: none; overflow: visible; }
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

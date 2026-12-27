@@ -2,14 +2,7 @@
 
 The website for Satin Gloves.
 
-## Two versions live in this repo
-
-| Version | Where | Status |
-| --- | --- | --- |
-| Current live site | The `.html` files and `assets/` in the repo root | Served by GitHub Pages from `main` at https://satingloves.org |
-| New pathway site | `src/`, `public/`, `scripts/` (Astro, static output) | Builds to `dist/` for Netlify. Not live until Rehana approves |
-
-The root files are left in place on purpose, so merging the new site does not change the live one. The domain moves only when Rehana says go. The brief is in `docs/website-build-spec.md`.
+Live at https://satingloves.org since Dec 27, 2026. Built with Astro from `src/`, `public/` and `scripts/`, and published by Netlify whenever `main` changes. The `.html` files and `assets/` in the repo root are the earlier site; the build carries its other pages along at the same addresses. The brief is in `docs/website-build-spec.md`.
 
 ## Commands
 
@@ -22,6 +15,7 @@ The root files are left in place on purpose, so merging the new site does not ch
 
 - **Logo:** replace `public/images/satin-gloves-logo.png`. The header uses the shield from that file; its position is set by `CREST` in `scripts/images.mjs`.
 - **Founder photo:** replace `public/images/rehana-mohamed-founder.jpg`. Web sizes are made at build time, by resizing only.
+- **Teaching photos:** add `public/images/teaching-ai-workforce.jpg` and `public/images/teaching-financial-literacy.jpg` (landscape). Until then the slots show in previews only.
 - **Shared copy, bio and pathways:** `src/data/site.ts`.
 - **Booking link and analytics:** environment variables in Netlify, listed in `.env.example`. Blank means off.
 - **Existing pages:** the build carries the current site's other pages along at the same addresses. Set `KEEP_EXISTING_PAGES=false` to stop.

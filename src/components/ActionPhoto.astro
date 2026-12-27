@@ -1,0 +1,13 @@
+---
+import { showSlot, TEACHING, teachingImages } from '../data/photos.mjs';
+interface Props { spot: 'ai' | 'money' }
+const { spot } = Astro.props;
+const img = teachingImages[spot];
+---
+{showSlot(spot) && (img
+  ? <img class="photo" src={img.src} srcset={img.srcset} sizes="(max-width: 899px) 92vw, 540px" width="1200" height="900" alt={TEACHING[spot].alt} loading="lazy" decoding="async" />
+  : <div class="photo empty"><p><strong>Photo placeholder</strong><br />Rehana teaching. Shows in previews only.</p></div>)}
+<style>
+  .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .empty { display: grid; place-items: center; padding: 24px; text-align: center; background: #EAE2F1; border: 2px solid var(--purple); box-shadow: none; color: var(--purple); }
+</style>
