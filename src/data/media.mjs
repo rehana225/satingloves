@@ -8,8 +8,8 @@ import images from './images.json' with { type: 'json' };
  */
 export const MEDIA = {
   ai: { file: 'teaching-ai-workforce', alt: 'Rehana Mohamed working at a laptop with a notebook beside her' },
-  money: { file: 'teaching-financial-literacy', alt: 'Rehana Mohamed writing on a flip chart as she teaches' },
-  book: { file: 'satin-gloves-book', alt: 'Hands holding a copy of the book Satin Gloves by Rehana Mohamed' },
+  money: { file: 'teaching-financial-literacy', alt: 'Rehana Mohamed teaching at a flip chart' },
+  book: { file: 'satin-gloves-book', alt: 'The book Satin Gloves by Rehana Mohamed' },
 };
 /** @type {Record<string, { src: string, srcset: string, width: number, height: number } | undefined>} */
 export const stills = images.media ?? {};
