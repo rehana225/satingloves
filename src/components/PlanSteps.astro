@@ -2,8 +2,8 @@
 import ExecutionLoop from './ExecutionLoop.astro';
 import Flow from './Flow.astro';
 import { PLAN } from '../data/site';
-interface Props { ladder?: boolean; loop?: boolean }
-const { ladder, loop = true } = Astro.props;
+interface Props { ladder?: boolean; loop?: boolean; practice?: boolean }
+const { ladder, loop = true, practice } = Astro.props;
 ---
 <section class="section" aria-labelledby="plan">
   <div class="wrap">
@@ -11,7 +11,7 @@ const { ladder, loop = true } = Astro.props;
     <ol class="grid steps">
       {PLAN.map((s, i) => <li class="card"><p class="eyebrow">Step {i + 1}</p><h3>{s.title}</h3><p>{s.body}</p></li>)}
     </ol>
-    {loop && <ExecutionLoop />}
+    {loop && <ExecutionLoop practice={practice} />}
     {ladder && <div class="ladder"><Flow items={['Discover', 'Learn', 'Experience', 'Launch']} label="Partnership ladder" /></div>}
   </div>
 </section>

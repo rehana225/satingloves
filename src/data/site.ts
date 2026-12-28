@@ -9,16 +9,17 @@ export const SIGNATURE =
 export const WARM_LINE = 'Cultivating young minds. Multiplying what is possible.';
 export const PAIN_LINE = 'Help your students use AI to open doors, not take shortcuts.';
 export const DEFINITION =
-  'Satin Gloves partners with schools and workforce organizations to develop youth economic capability through entrepreneurship education, financial literacy, workforce readiness, and supervised use of AI.';
+  'Satin Gloves is an Arizona education business that brings entrepreneurship education, financial literacy, workforce readiness, and AI literacy to high school students ages 14 to 18. It works with schools, districts, career and technical education (CTE) programs, and youth workforce organizations. Rehana Mohamed founded it.';
 export const CTA = 'Start a Partnership Conversation';
-export const AUDIENCE_EYEBROW = 'For schools and workforce partners';
+export const AUDIENCE_EYEBROW = 'For high schools, CTE programs, and youth workforce partners';
 /** Replace only with bio text Rehana has approved. */
 export const FOUNDER_BIO =
-  'Rehana Mohamed is an educator and speaker who helps young people build economic capability through execution.';
+  'Rehana Mohamed is an educator, former CFO and founder of Satin Gloves, helping young people build financial capability, entrepreneurial skills and workforce readiness.';
 export const FOUNDER_ALT = 'Rehana Mohamed, founder of Satin Gloves';
 
 export const TRANSFORMATION = ['Potential', 'Proof', 'Capability', 'Agency'];
-export const LOOP = ['Learn', 'Practice', 'Apply', 'Feedback', 'Try Again'];
+export const LOOP = ['Idea', 'Validation', 'Pricing', 'Offer', 'First Sale', 'Reflection'];
+export const PRACTICE = ['Learn', 'Practice', 'Apply', 'Feedback', 'Try Again'];
 
 export type Pathway = {
   id: 'ai-workforce-readiness' | 'entrepreneurship-financial-literacy';
@@ -35,7 +36,7 @@ export const PATHWAY_1: Pathway = {
   id: 'ai-workforce-readiness',
   title: 'AI and Workforce Readiness',
   line: PAIN_LINE,
-  body: 'Teach students to understand and maximize AI with guardrails, so the tool builds judgment and workforce capability instead of becoming something they get punished for using.',
+  body: 'Build AI literacy with guardrails. Students learn to understand and maximize AI, so the tool builds judgment and workforce capability instead of becoming something they get punished for using.',
   chips: ['Supervised AI', 'Judgment', 'Real-world proof'],
   href: '/pathways/ai-workforce-readiness',
   partnerHref: '/partner?pathway=ai-workforce-readiness',
@@ -59,7 +60,7 @@ export const PLAN = [
   { title: 'Prove and present', body: 'Students bring back evidence of what they built, tested, learned, and would do next.' },
 ];
 
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; link?: string[] };
 
 /** Off until set in Netlify. See .env.example. */
 export const BOOKING_URL = (import.meta.env.PUBLIC_BOOKING_URL ?? '').trim();

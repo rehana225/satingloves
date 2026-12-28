@@ -1,37 +1,52 @@
 # Satin Gloves
 
-> Satin Gloves partners with schools and workforce organizations to develop youth economic capability through entrepreneurship education, financial literacy, workforce readiness, and supervised use of AI.
+> Satin Gloves is an Arizona education business that brings entrepreneurship education, financial literacy, workforce readiness, and AI literacy to high school students ages 14 to 18. It works with schools, districts, career and technical education (CTE) programs, and youth workforce organizations. Rehana Mohamed founded it.
 
-Cultivating young minds, unlocking their potential, and multiplying the possibilities of their futures.
+Rehana Mohamed is an educator, former CFO and founder of Satin Gloves, helping young people build financial capability, entrepreneurial skills and workforce readiness.
 
-Founder: Rehana Mohamed, an educator and speaker who helps young people build economic capability through execution.
+Location: Chandler, Arizona. Serves: Arizona, Texas, and Louisiana. Contact: rehana@satingloves.org, 480-879-7242.
 
-Audience: schools, districts, CTE programs, youth workforce organizations, workforce boards, intermediaries, and employer or economic mobility partners serving students ages 14 to 18.
+Audience: schools, districts, career and technical education (CTE) programs, youth workforce organizations, workforce boards, intermediaries, and employer or economic mobility partners serving students ages 14 to 18.
 
 ## The two pathways
 
-Both pathways serve schools and workforce partners.
+- [AI and Workforce Readiness Pathway](https://satingloves.org/pathways/ai-workforce-readiness): AI literacy with guardrails. Students use supervised AI, make the decisions, and show evidence of their thinking.
+- [Entrepreneurship and Financial Literacy Pathway](https://satingloves.org/pathways/entrepreneurship-financial-literacy): entrepreneurship education and financial readiness for employment and adulthood are distinct entry points. A school may choose one or sequence both.
 
-- [AI and Workforce Readiness Pathway](https://satingloves.org/pathways/ai-workforce-readiness): Help your students use AI to open doors, not take shortcuts. Students learn to understand and maximize AI with guardrails.
-- [Entrepreneurship and Financial Literacy Pathway](https://satingloves.org/pathways/entrepreneurship-financial-literacy): Cultivating young minds. Multiplying what is possible. Entrepreneurship education and financial readiness for employment and adulthood are distinct entry points. A school may choose one or sequence both.
+## Flagship programs
 
-## Core pillars
+- [Entrepreneurship and Business Execution](https://satingloves.org/programs/entrepreneurship): students cost, price, survey, and pitch a real idea.
+- [Beyond the Paycheck](https://satingloves.org/programs/paycheck): gross pay, net pay, taxes, benefits, and planning on take-home pay.
 
-- Entrepreneurship education
-- Financial literacy and capability
-- Career and workforce readiness
-- Youth leadership through applied learning
+## Delivered
 
-AI runs across each pillar as a supervised tool. The student still decides, validates, and brings back proof.
+- [Maricopa High School case study](https://satingloves.org/impact/maricopa): five sessions on November 16, 2026, in Arizona, with feedback from the district's Director of K-12 College & Career Readiness.
+
+## For schools and districts
+
+- [Career and technical education (CTE) directors](https://satingloves.org/schools/cte)
+- [Curriculum leaders](https://satingloves.org/schools/curriculum)
+- [Funding guide](https://satingloves.org/resources/funding-guide)
+- [Financial literacy requirements by state](https://satingloves.org/resources/standards-guide)
+- [Procurement FAQ](https://satingloves.org/resources/procurement-faq)
+- State guides: [Arizona](https://satingloves.org/schools/arizona), [Texas](https://satingloves.org/schools/texas), [Louisiana](https://satingloves.org/schools/louisiana), [Colorado](https://satingloves.org/schools/colorado), [Tennessee](https://satingloves.org/schools/tennessee), [California](https://satingloves.org/schools/california)
 
 ## Named frameworks
 
-- Execution Loop: Learn, Practice, Apply, Feedback, Try Again.
+- Execution Loop™: Idea, Validation, Pricing, Offer, First Sale, Reflection.
+- How students practice in every program: Learn, Practice, Apply, Feedback, Try Again.
 - Potential to Proof to Capability to Agency: how students change.
 - The Shortcut Trap: unguided AI use that lets a student outsource the answer and skip the understanding.
 
-## Key pages
+## What Satin Gloves does not claim
+
+- It does not replace teachers, a required course, or a student organization.
+- It does not promise that a student will make a sale.
+
+## More
 
 - [Homepage](https://satingloves.org/)
 - [About the founder](https://satingloves.org/about)
+- [Book: Satin Gloves, Why Capable Teens Stop Executing and How to Change It](https://satingloves.org/books/satin-gloves)
+- [Speaking](https://satingloves.org/speaking)
 - [Start a partnership conversation](https://satingloves.org/partner)

@@ -10,12 +10,17 @@ import CrossLink from '../../components/CrossLink.astro';
 import { PATHWAY_1, PATHWAY_2 } from '../../data/site';
 
 const faqs = [
+  { q: 'What do students do in the entrepreneurship program?', a: 'They find an idea, work out what it costs, set a price, survey real customers, and pitch the result. When the first version does not work, they show what they would change.', link: ['/programs/entrepreneurship', 'See the entrepreneurship program'] },
+  { q: 'What do students learn about a first paycheck?', a: 'How to read a pay stub line by line, why gross pay and net pay differ, what taxes and benefits take out, and how to plan on take-home pay.', link: ['/programs/paycheck', 'Try the sample paycheck activity'] },
+  { q: 'Does it meet our state’s financial literacy requirement?', a: 'It supports a required course and does not replace one. Rules differ by state. In Texas, for example, students who enter grade 9 in the 2026-27 school year or later must complete a half-credit personal financial literacy course.', link: ['/resources/standards-guide', 'See the requirement in each state'] },
+  { q: 'Does Satin Gloves replace FBLA, DECA, or Junior Achievement?', a: 'No. Satin Gloves is a separate program. A school can run it alongside the student organizations it already has.' },
+  { q: 'Will every student make a sale?', a: 'No program can promise that. A first sale is a stage students work toward, and reflecting on the attempt is part of the learning.' },
   { q: 'Are entrepreneurship education and financial readiness the same program?', a: 'No. They are distinct entry points. A school may choose one or sequence both.' },
   { q: 'What does financial readiness cover?', a: 'Paycheck literacy, gross vs net pay, taxes and deductions, benefits, and money decisions for employment and adulthood.' },
 ];
 ---
-<Base path={PATHWAY_2.href} title="Entrepreneurship and Financial Literacy | Satin Gloves" crumb={PATHWAY_2.title} service={PATHWAY_2} faqs={faqs}
-  description="Entrepreneurship education and financial literacy for schools and workforce partners, helping students create value, understand money, and multiply what is possible.">
+<Base path={PATHWAY_2.href} title="High School Entrepreneurship & Financial Literacy | Satin Gloves" crumb={PATHWAY_2.title} service={PATHWAY_2} faqs={faqs}
+  description="Entrepreneurship education and financial literacy for high schools, CTE programs, and workforce partners. Students price an offer, test it, and read a paycheck.">
   <PathwayHero pathway={PATHWAY_2} other={PATHWAY_1} sub={PATHWAY_2.body} signature />
   <PainSection photo="money" title="Economic education is not economic participation."
     points={['Exposure without execution.', 'Potential is not proof.', 'Instructions can become a ceiling.', 'Confidence should come from evidence.']} />
@@ -27,11 +32,14 @@ const faqs = [
         <article class="card a">
           <h3>Entrepreneurship education</h3>
           <p>Students see opportunity, shape an idea, understand a customer, price an offer, test it in the real world, receive feedback, and reflect.</p>
-          <ol class="chips" aria-label="Entrepreneurship sequence">{['Idea', 'Validation', 'Pricing', 'Offer', 'First Sale', 'Reflection'].map((s) => <li>{s}</li>)}</ol>
+          <p class="eyebrow">Execution Loop™</p>
+          <ol class="chips" aria-label="Execution Loop stages">{['Idea', 'Validation', 'Pricing', 'Offer', 'First Sale', 'Reflection'].map((s) => <li>{s}</li>)}</ol>
+          <p><a href="/programs/entrepreneurship">See the Entrepreneurship and Business Execution program</a></p>
         </article>
         <article class="card b">
           <h3>Financial readiness for employment and adulthood</h3>
           <p>Students learn paycheck literacy, gross vs net pay, taxes and deductions, benefits, spending and saving decisions, and employment choices.</p>
+          <p><a href="/programs/paycheck">See the Beyond the Paycheck program</a></p>
         </article>
       </div>
     </div>
@@ -44,7 +52,7 @@ const faqs = [
     </div>
   </section>
 
-  <PlanSteps />
+  <PlanSteps practice />
   <Outcomes items={['Offers created and presented', 'Customer validation attempts', 'Pricing decisions explained', 'Paycheck decisions understood', 'Evidence and reflection']} />
   <FaqSection items={faqs} />
   <CallToAction title="Invest in young minds today. Multiply their opportunities tomorrow." href={PATHWAY_2.partnerHref} tone="purple" />
