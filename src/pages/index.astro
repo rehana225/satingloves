@@ -14,16 +14,22 @@ import CallToAction from '../components/CallToAction.astro';
 import { AUDIENCE_EYEBROW, DEFINITION, PATHWAY_1, PATHWAY_2 } from '../data/site';
 
 const faqs = [
-  { q: 'What is Satin Gloves?', a: DEFINITION },
-  { q: 'Who is Satin Gloves for?', a: 'Schools, districts, CTE programs, youth workforce organizations, workforce boards, intermediaries, and employer or economic mobility partners serving students ages 14 to 18.' },
+  { q: 'What is Satin Gloves?', a: 'Satin Gloves is an Arizona education business that brings entrepreneurship education, financial literacy, workforce readiness, and AI literacy to high school students ages 14 to 18. It works with schools, districts, career and technical education (CTE) programs, and youth workforce organizations. Rehana Mohamed founded it.' },
+  { q: 'Who is Satin Gloves for?', a: 'Schools, districts, career and technical education (CTE) programs, youth workforce organizations, workforce boards, intermediaries, and employer or economic mobility partners serving students ages 14 to 18.' },
   { q: 'What are the two Satin Gloves pathways?', a: 'The AI and Workforce Readiness Pathway and the Entrepreneurship and Financial Literacy Pathway. Both serve schools and workforce partners.' },
   { q: 'How does Satin Gloves teach students to use AI?', a: 'AI helps students brainstorm, research, draft, organize, and compare options. The student decides, validates with real people, and presents evidence.' },
+  { q: 'Does Satin Gloves work with career and technical education (CTE) programs?', a: 'Yes. Satin Gloves adds applied practice in entrepreneurship, paycheck literacy, and supervised AI use to the CTE courses a school already runs. Your teachers and your curriculum stay in place.', link: ['/schools/cte', 'For CTE directors'] },
+  { q: 'Has Satin Gloves been taught in a school?', a: 'Yes. On November 16, 2026, Rehana Mohamed taught five sessions at Maricopa High School in Arizona, covering entrepreneurship and paycheck literacy. The case study includes feedback from the district’s Director of K-12 College & Career Readiness.', link: ['/impact/maricopa', 'Read the Maricopa High School case study'] },
+  { q: 'What can a school book?', a: 'A full day taught in person by Rehana Mohamed, training for an educator who will teach it in your building, or curriculum and books for your own teachers. Class sessions can run 45 or 60 minutes.', link: ['/programs', 'See the two flagship programs'] },
+  { q: 'How do schools pay for it?', a: 'It depends on your state and the fund. In Arizona, for example, the state’s CTE Quick Reference Guide lists a guest speaker stipend for students as an allowable Perkins cost. Your district makes the final decision.', link: ['/resources/funding-guide', 'Read the funding guide'] },
+  { q: 'Which states does Satin Gloves serve?', a: 'Satin Gloves serves Arizona, Texas, and Louisiana. This site also has funding and requirement guides for Colorado, Tennessee, and California.', link: ['/schools', 'Find your state'] },
+  { q: 'Do we need a budget before we talk?', a: 'No. Tell us about your students, your program, and your timing. You can start without a budget or a funding source.', link: ['/partner', 'Start a partnership conversation'] },
 ];
 ---
 <Base
   path="/"
-  title="Satin Gloves | AI, Entrepreneurship, and Financial Literacy for Students"
-  description="Satin Gloves partners with schools and workforce organizations to help students use AI with judgment, create value through entrepreneurship, and understand money through financial literacy."
+  title="AI, Entrepreneurship & Financial Literacy Programs | Satin Gloves"
+  description="Entrepreneurship, financial literacy, AI literacy, and workforce readiness programs for high schools and career and technical education (CTE), by Satin Gloves."
   faqs={faqs}
 >
   <Hero />
@@ -33,7 +39,7 @@ const faqs = [
       <div class="head">
         <p class="eyebrow">{AUDIENCE_EYEBROW}</p>
         <h2 id="focus">Choose your focus.</h2>
-        <p>Both pathways serve schools and workforce partners. The focus is named first, so there is no guessing.</p>
+        <p>Two pathways for high school students ages 14 to 18, for career and technical education (CTE) courses, school programs, and youth workforce training. Choose one or run both.</p>
       </div>
       <div class="grid two"><PathwayCard pathway={PATHWAY_1} /><PathwayCard pathway={PATHWAY_2} /></div>
     </div>

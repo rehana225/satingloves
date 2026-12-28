@@ -19,15 +19,21 @@ const { title, description, path, crumb, faqs, service, noindex } = Astro.props;
 const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 const image = `${SITE_URL}/images/og-satin-gloves.jpg`;
 const org = `${SITE_URL}/#organization`;
+const person = 'https://rehanaspeaks.com/#rehana-mohamed';
 
-// Every value below also appears as visible text on the page it describes.
+// Every value below also appears as visible text on the site.
 const graph: object[] = [
   {
     '@type': 'Organization', '@id': org, name: NAME, url: `${SITE_URL}/`,
     logo: `${SITE_URL}/images/satin-gloves-logo.png`,
-    ...(path === '/' && { description: DEFINITION, founder: { '@type': 'Person', name: 'Rehana Mohamed' } }),
+    ...(path === '/' && { description: DEFINITION }),
+    founder: { '@id': person }, email: 'rehana@satingloves.org', telephone: '480-879-7242',
+    address: { '@type': 'PostalAddress', addressLocality: 'Chandler', addressRegion: 'AZ', addressCountry: 'US' },
+    areaServed: ['Arizona', 'Texas', 'Louisiana'].map((name) => ({ '@type': 'State', name })),
+    knowsAbout: ['Career and technical education', 'Entrepreneurship education', 'Financial literacy', 'AI literacy', 'Workforce readiness'],
     ...(SAME_AS.length && { sameAs: SAME_AS }),
   },
+  { '@type': 'Person', '@id': person, name: 'Rehana Mohamed', url: 'https://rehanaspeaks.com/', jobTitle: 'Speaker, Author, Educator & Former CFO', worksFor: { '@id': org }, sameAs: ['https://www.linkedin.com/in/rehana225/'] },
   { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: NAME, url: `${SITE_URL}/`, publisher: { '@id': org } },
   { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': service ? `${canonical}#service` : org }, inLanguage: 'en-US' },
 ];
@@ -42,7 +48,7 @@ if (service) graph.push({
   '@type': 'Service', '@id': `${canonical}#service`, name: service.title, url: canonical,
   description: service === PATHWAY_1 || service === PATHWAY_2 ? service.body : undefined,
   provider: { '@id': org },
-  audience: { '@type': 'Audience', audienceType: 'Schools and workforce partners' },
+  audience: { '@type': 'Audience', audienceType: 'High schools, career and technical education (CTE) programs, and youth workforce partners' },
 });
 if (faqs?.length) graph.push({
   '@type': 'FAQPage', '@id': `${canonical}#faq`,
