@@ -22,3 +22,8 @@ footer.bg-primary h2{color:#2b1840}
 footer.bg-primary a{color:#4b2a6b;font-weight:600}
 footer.bg-primary p{color:#5c5166}
 footer.bg-primary [class*="border-primary-foreground"]{border-color:#e3d9c6}
+/* Buttons use the same rounded shape as the newer pages, and list text stays easy to read. */
+a[class*="rounded-md bg-primary"],a[class*="rounded-full"],button[type="submit"]{border-radius:999px}
+button[class*="bg-[color:var(--gold)]"],a.bg-gold{color:#2b1840}
+a[class*="hover:text-[color:var(--gold)]"]{color:#4b2a6b}
+[class*="marker:text-[color:var(--gold)]"]{color:#5c5166}
