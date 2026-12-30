@@ -64,4 +64,14 @@ export type Faq = { q: string; a: string; link?: string[] };
 
 /** Off until set in Netlify. See .env.example. */
 export const BOOKING_URL = (import.meta.env.PUBLIC_BOOKING_URL ?? '').trim();
-export const SAME_AS = (import.meta.env.PUBLIC_SAME_AS ?? '').split(',').map((s: string) => s.trim()).filter(Boolean);
+/** Footer "Let's connect" links, shown on every page. */
+export const SOCIAL_LINKS: [string, string][] = [
+  ['LinkedIn', 'https://www.linkedin.com/company/satin-gloves/'],
+  ['YouTube', 'https://www.youtube.com/@RehanaSpeaks'],
+  ['Pinterest', 'https://www.pinterest.com/satingloves/'],
+];
+export const SAME_AS: string[] = [...new Set<string>([
+  'https://www.linkedin.com/company/satin-gloves/',
+  'https://www.pinterest.com/satingloves/',
+  ...(import.meta.env.PUBLIC_SAME_AS ?? '').split(',').map((s: string) => s.trim()).filter(Boolean),
+])];
