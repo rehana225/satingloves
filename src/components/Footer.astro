@@ -1,6 +1,6 @@
 ---
 import Flow from './Flow.astro';
-import { images, SIGNATURE, SOCIAL_LINKS, TRANSFORMATION } from '../data/site';
+import { images, SIGNATURE, SOCIAL_ICONS, SOCIAL_LINKS, TRANSFORMATION } from '../data/site';
 const schools = [
   ['/schools', 'Schools and Districts'],
   ['/schools/cte', 'CTE Directors'],
@@ -50,7 +50,7 @@ const schools = [
     </nav>
     <nav class="connect" aria-label="Let's connect">
       <h2>Let's connect</h2>
-      <ul>{SOCIAL_LINKS.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
+      <ul>{SOCIAL_LINKS.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={SOCIAL_ICONS[name]}></path></svg></a></li>)}</ul>
     </nav>
   </div>
 </footer>
@@ -62,7 +62,9 @@ const schools = [
   .schools h2 { font-size: 1.25rem; margin-bottom: 8px; }
   .schools ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
   .schools .connect { margin-top: 28px; }
-  .schools .connect ul { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .schools .connect ul { display: flex; flex-wrap: wrap; gap: 0; margin-left: -10px; }
+  .schools .connect a { justify-content: center; width: 48px; height: 48px; }
+  .schools .connect a:hover { opacity: 0.8; }
   .mark { display: block; width: 160px; color: var(--ink); font: 600 1.5rem var(--serif); text-decoration: none; }
   .say { display: grid; gap: 16px; }
   nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 0.98rem; line-height: 1.35; text-decoration: none; }
