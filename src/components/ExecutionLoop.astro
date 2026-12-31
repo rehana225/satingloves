@@ -1,12 +1,18 @@
 ---
-import Flow from './Flow.astro';
+import rise from '../diagrams/practice-rise.svg?raw';
 import LoopDiagram from './LoopDiagram.astro';
-import { PRACTICE } from '../data/site';
 interface Props { practice?: boolean }
 const { practice } = Astro.props;
 ---
 {practice ? (
-  <div class="loop on-purple"><p class="name">How students practice</p><Flow items={PRACTICE} label="How students practice" /></div>
+  <div class="big on-purple">
+    <div class="text">
+      <p class="name">In every session</p>
+      <h3>How students practice</h3>
+      <p>Students try, get feedback, and try again. They bring what they learned into the next attempt.</p>
+    </div>
+    <div class="rise" set:html={rise} />
+  </div>
 ) : (
   <div class="big on-purple">
     <div class="text">
@@ -18,12 +24,11 @@ const { practice } = Astro.props;
   </div>
 )}
 <style>
-  .loop { background: var(--purple); color: var(--cream); border-radius: var(--radius-card); padding: 24px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-top: 20px; }
   .name { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; }
-  .loop :global(.flow) { font-size: 1.3rem; }
+  .rise :global(svg) { display: block; width: 100%; height: auto; margin-inline: auto; }
   .big { background: var(--purple); color: var(--cream); border-radius: var(--radius-card); padding: 28px 28px 28px 48px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; margin-top: 20px; }
   .text { display: grid; gap: 14px; }
   .big h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); color: var(--cream); }
   .big .text p:last-child { font-size: 1.125rem; }
-  @media (max-width: 759px) { .loop { padding: 22px 20px; } .loop :global(.flow) { font-size: 1.12rem; } .big { grid-template-columns: minmax(0, 1fr); padding: 28px 12px 12px; gap: 14px; } .text { padding-inline: 12px; } }
+  @media (max-width: 759px) { .big { grid-template-columns: minmax(0, 1fr); padding: 28px 12px 12px; gap: 14px; } .text { padding-inline: 12px; } }
 </style>
