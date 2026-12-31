@@ -33,7 +33,7 @@ const graph: object[] = [
     knowsAbout: ['Career and technical education', 'Entrepreneurship education', 'Financial literacy', 'AI literacy', 'Workforce readiness'],
     ...(SAME_AS.length && { sameAs: SAME_AS }),
   },
-  { '@type': 'Person', '@id': person, name: 'Rehana Mohamed', url: 'https://rehanaspeaks.com/', jobTitle: 'Speaker, Author, Educator & Former CFO', worksFor: { '@id': org }, sameAs: ['https://www.linkedin.com/in/rehana225/'] },
+  { '@type': 'Person', '@id': person, name: 'Rehana Mohamed', url: 'https://rehanaspeaks.com/', image: 'https://rehanaspeaks.com/rehana-mohamed.png', jobTitle: 'Speaker, Author, Educator & Former CFO', worksFor: { '@id': org }, sameAs: ['https://www.linkedin.com/in/rehana225/'] },
   { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: NAME, url: `${SITE_URL}/`, publisher: { '@id': org } },
   { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, isPartOf: { '@id': `${SITE_URL}/#website` }, about: { '@id': service ? `${canonical}#service` : org }, inLanguage: 'en-US' },
 ];
