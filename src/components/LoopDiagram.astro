@@ -1,0 +1,9 @@
+---
+import svg from '../diagrams/execution-loop.svg?raw';
+---
+<div class="loop-diagram on-purple" set:html={svg} />
+<style>
+  .loop-diagram { background: var(--purple); border-radius: var(--radius-card); padding: 20px; }
+  .loop-diagram :global(svg) { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+  @media (max-width: 759px) { .loop-diagram { padding: 10px; } }
+</style>
