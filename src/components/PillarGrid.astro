@@ -1,4 +1,7 @@
 ---
+import '../../assets/css/diagrams.css';
+import { icons } from '../diagrams/icons';
+const names = ['lightbulb', 'wallet', 'briefcase', 'users'];
 const pillars = [
   ['Entrepreneurship education', 'See opportunity, shape an idea, understand a customer, price an offer, test it, learn from feedback.'],
   ['Financial literacy and capability', 'Gross pay and net pay, taxes, benefits, spending, saving, and the decisions that come with earning and managing income.'],
@@ -9,12 +12,9 @@ const pillars = [
 <section class="section" aria-labelledby="pillars">
   <div class="wrap">
     <div class="head"><h2 id="pillars">Built on capability, not shortcuts.</h2></div>
-    <div class="grid two">{pillars.map(([t, b]) => <div class="card"><h3>{t}</h3><p>{b}</p></div>)}</div>
-    <p class="note">AI runs across each pillar as a supervised tool. The student still decides, validates, and brings back proof.</p>
+    <div class="dg-pill">
+      <ul class="dg-cols">{pillars.map(([t, b], i) => <li><span class="dg-ico" set:html={icons[names[i]]} /><h3 class="dg-h">{t}</h3><p>{b}</p></li>)}</ul>
+      <p class="dg-beam"><span set:html={icons.bot} />AI runs across each pillar as a supervised tool. The student still decides, validates, and brings back proof.</p>
+    </div>
   </div>
 </section>
-<style>
-  .card { display: grid; gap: 10px; align-content: start; }
-  h3 { font-size: 1.5rem; color: var(--purple); }
-  .note { margin-top: 24px; font-weight: 600; max-width: 50rem; }
-</style>
