@@ -5,7 +5,7 @@ export const EXISTING_PAGES = [
   '/programs/paycheck', '/resources', '/resources/funding-guide', '/resources/standards-guide',
   '/resources/procurement-faq', '/impact', '/impact/maricopa', '/about/educator-pd', '/about/multi-school',
   '/events', '/community', '/community/youth-organizations', '/community/workforce', '/community/families',
-  '/community/sponsorship', '/workshop', '/speaking', '/books/satin-gloves', '/privacy',
+  '/community/sponsorship', '/community/summer-camps', '/community/teen-business-idea', '/workshop', '/speaking', '/books/satin-gloves', '/privacy',
 ];
 
 export const EXISTING_FILES = [...EXISTING_PAGES.map((p) => `${p.slice(1)}.html`), '404.html', 'assets', 'favicon.png'];
