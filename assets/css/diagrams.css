@@ -63,3 +63,11 @@
 .dg-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:599px){.dg{padding:1.25rem .9rem}.dg-cols{grid-template-columns:minmax(0,1fr)}.dg-stats b{font-size:2.6rem}}
+
+/* Speaking page photos */
+.ph-img{display:block;width:100%;height:auto;border-radius:1rem;border:1px solid #E3D9C6;object-fit:cover}
+.ph-voice{display:grid;gap:2.25rem;max-width:68rem}
+.ph-voice>.ph-img{aspect-ratio:4/5;object-position:50% 20%;max-width:26rem}
+.ph-expect{max-width:68rem}
+.ph-head{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.ph-voice{grid-template-columns:22rem 1fr;gap:3.5rem;align-items:start}.ph-head{grid-template-columns:1fr 1fr;gap:3rem}}
