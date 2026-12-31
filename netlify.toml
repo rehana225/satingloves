@@ -24,4 +24,9 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# No redirects: add them only for old URLs that have been verified.
+# Redirects: add them only for old URLs that have been verified.
+# /partners was indexed by Google and linked from outside listings (verified Dec 31, 2026).
+[[redirects]]
+  from = "/partners"
+  to = "/partner"
+  status = 301
