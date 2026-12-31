@@ -7,6 +7,8 @@ import Outcomes from '../../components/Outcomes.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import CallToAction from '../../components/CallToAction.astro';
 import CrossLink from '../../components/CrossLink.astro';
+import LoopDiagram from '../../components/LoopDiagram.astro';
+import road from '../../diagrams/paycheck-road.svg?raw';
 import { PATHWAY_1, PATHWAY_2 } from '../../data/site';
 
 const faqs = [
@@ -33,12 +35,14 @@ const faqs = [
           <h3>Entrepreneurship education</h3>
           <p>Students see opportunity, shape an idea, understand a customer, price an offer, test it in the real world, receive feedback, and reflect.</p>
           <p class="eyebrow">Execution Loop™</p>
-          <ol class="chips" aria-label="Execution Loop stages">{['Idea', 'Validation', 'Pricing', 'Offer', 'First Sale', 'Reflection'].map((s) => <li>{s}</li>)}</ol>
+          <LoopDiagram />
           <p><a href="/programs/entrepreneurship">See the Entrepreneurship and Business Execution program</a></p>
         </article>
         <article class="card b">
           <h3>Financial readiness for employment and adulthood</h3>
           <p>Students learn paycheck literacy, gross vs net pay, taxes and deductions, benefits, spending and saving decisions, and employment choices.</p>
+          <p class="eyebrow">The arc</p>
+          <div class="road" set:html={road} />
           <p><a href="/programs/paycheck">See the Beyond the Paycheck program</a></p>
         </article>
       </div>
@@ -63,6 +67,8 @@ const faqs = [
   h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
   .a { border: 4px solid var(--purple); } .a h3 { color: var(--purple); }
   .b { border: 4px solid var(--gold-bright); }
+  .road { background: var(--cream); border-radius: var(--radius-card); padding: 20px; }
+  .road :global(svg) { display: block; width: 100%; max-width: 300px; height: auto; margin-inline: auto; }
   .ai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; align-items: center; }
   @media (max-width: 759px) { article { padding: 24px 20px; } .ai { grid-template-columns: minmax(0, 1fr); } }
 </style>
