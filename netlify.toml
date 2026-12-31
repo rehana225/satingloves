@@ -30,3 +30,9 @@
   from = "/partners"
   to = "/partner"
   status = 301
+
+# /black-friday was linked from rehanaspeaks.com for a 2026 holiday offer that has ended.
+[[redirects]]
+  from = "/black-friday"
+  to = "/programs"
+  status = 301
